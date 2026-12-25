@@ -198,17 +198,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Mobile Controls: Theme Toggle & Menu Toggle -->
       <div class="flex items-center gap-gutter-sm md:hidden">
-        <button id="theme-toggle-mobile" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to light mode" title="Switch to light mode" class="inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant bg-dark-surface-card text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-          <span class="theme-toggle-icon material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        <button id="theme-toggle-mobile" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to light mode" title="Switch to light mode" class="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-dark-outline-variant bg-dark-surface-card text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="theme-toggle-icon material-symbols-outlined text-title-lg pointer-events-none" aria-hidden="true">light_mode</span>
         </button>
-        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded border border-dark-outline-variant bg-dark-surface-card text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-dark-outline-variant bg-dark-surface-card text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg pointer-events-none" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" hidden class="md:hidden bg-dark-surface-card border-t border-dark-outline-variant px-page-margin py-gutter-lg">
+    <div id="mobile-nav-drawer" hidden class="md:hidden absolute inset-x-0 top-full z-50 bg-dark-surface-card border-t border-b border-dark-outline-variant px-page-margin py-gutter-lg shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
       <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-xs">
         <a href="#home" data-nav-section="home" aria-current="true" class="mobile-nav-link nav-link w-full min-h-[44px] flex items-baseline gap-0.5 font-body text-body-md text-dark-primary px-3 py-2.5 rounded hover:bg-dark-surface-container hover:text-dark-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <span class="nav-brace font-mono text-accent opacity-100 transition-opacity duration-state-change ease-state-change" aria-hidden="true">{</span>
@@ -772,6 +772,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
+            <div id="eng-stack-more" class="hidden">
             <div class="flex flex-col gap-gutter-sm">
               <h4 class="font-mono text-mono-sm uppercase text-dark-secondary" data-design-text-token="mono-sm">Front-End</h4>
               <div class="flex flex-wrap gap-gutter-sm">
@@ -847,7 +848,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-3 py-1.5 rounded bg-dark-surface-container text-dark-on-surface-container font-body text-body-sm border border-dark-outline-variant" data-design-text-token="body-sm">AI-assisted coding &amp; feature development</span>
               </div>
             </div>
+            </div>
           </div>
+
+          <button id="eng-stack-toggle" type="button" aria-expanded="false" aria-controls="eng-stack-more" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded border border-dark-outline-variant bg-dark-surface-card text-dark-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span id="eng-stack-toggle-label" data-design-text-token="label-lg">Show full stack (6 more)</span>
+            <span id="eng-stack-toggle-icon" class="material-symbols-outlined text-title-md pointer-events-none" aria-hidden="true">expand_more</span>
+          </button>
         </div>
 
       </div>
@@ -1123,25 +1130,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (toggleBtn && drawer && icon) {
         function openMobileMenu() {
-          drawer.removeAttribute('hidden');
-          if (backdrop) backdrop.removeAttribute('hidden');
+          drawer.hidden = false;
+          if (backdrop) backdrop.hidden = false;
           toggleBtn.setAttribute('aria-expanded', 'true');
           icon.textContent = 'close';
         }
 
         function closeMobileMenu() {
-          drawer.setAttribute('hidden', '');
-          if (backdrop) backdrop.setAttribute('hidden', '');
+          drawer.hidden = true;
+          if (backdrop) backdrop.hidden = true;
           toggleBtn.setAttribute('aria-expanded', 'false');
           icon.textContent = 'menu';
         }
 
-        toggleBtn.addEventListener('click', function () {
-          if (drawer.hasAttribute('hidden')) {
+        toggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (drawer.hidden) {
             openMobileMenu();
           } else {
             closeMobileMenu();
           }
+        });
+
+        drawer.addEventListener('click', function (e) {
+          e.stopPropagation();
         });
 
         if (backdrop) {
@@ -1149,20 +1161,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         document.addEventListener('click', function (e) {
-          if (!drawer.hasAttribute('hidden') && headerEl && !headerEl.contains(e.target)) {
+          if (!drawer.hidden && headerEl && !headerEl.contains(e.target)) {
             closeMobileMenu();
           }
         });
 
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) {
+          if (e.key === 'Escape' && !drawer.hidden) {
             closeMobileMenu();
           }
         });
 
+        if (window.matchMedia) {
+          var mdQuery = window.matchMedia('(min-width: 768px)');
+          if (mdQuery.addEventListener) {
+            mdQuery.addEventListener('change', function (e) {
+              if (e.matches && !drawer.hidden) closeMobileMenu();
+            });
+          }
+        }
+
         var links = drawer.querySelectorAll('.mobile-nav-link');
         links.forEach(function (link) {
           link.addEventListener('click', closeMobileMenu);
+        });
+      }
+
+      var engToggle = document.getElementById('eng-stack-toggle');
+      var engMore = document.getElementById('eng-stack-more');
+      var engLabel = document.getElementById('eng-stack-toggle-label');
+      var engIcon = document.getElementById('eng-stack-toggle-icon');
+      if (engToggle && engMore) {
+        engToggle.addEventListener('click', function () {
+          var isExpanded = engToggle.getAttribute('aria-expanded') === 'true';
+          var nextExpanded = !isExpanded;
+          engToggle.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+          engMore.classList.toggle('hidden', !nextExpanded);
+          engMore.classList.toggle('contents', nextExpanded);
+          engMore.style.display = nextExpanded ? 'contents' : '';
+          if (engLabel) {
+            engLabel.textContent = nextExpanded ? 'Show less' : 'Show full stack (6 more)';
+          }
+          if (engIcon) {
+            engIcon.textContent = nextExpanded ? 'expand_less' : 'expand_more';
+          }
         });
       }
 
