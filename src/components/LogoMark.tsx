@@ -1,32 +1,32 @@
-import type { LogoBraceState } from '../hooks/useLogoBraces';
+import type { BraceState } from '../hooks/useLogoBraces';
 
 interface LogoMarkProps {
-  braceState: LogoBraceState;
+  braces: BraceState;
   className?: string;
 }
 
-export function LogoMark({ braceState, className = '' }: LogoMarkProps) {
+export function LogoMark({ braces, className = '' }: LogoMarkProps) {
   return (
     <a
       href="#home"
       aria-label="Mark Jay Cada — Home"
-      className={`inline-flex items-baseline font-mono text-headline-sm text-primary dark:text-dark-primary tracking-tight transition-colors duration-state-change ease-state-change hover:text-secondary dark:hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent rounded ${className}`}
+      className={`inline-flex items-baseline font-mono text-headline-sm text-primary tracking-tight transition-colors duration-150 ease-state-change hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent rounded whitespace-nowrap shrink-0 ${className}`}
     >
       <span className="inline-flex items-baseline">
         <span
-          className="inline-block w-[1ch] text-right text-secondary dark:text-dark-secondary"
-          style={{ opacity: braceState.opacity }}
+          className="inline-block w-[1ch] text-right text-accent"
+          style={{ opacity: braces.opacity }}
           aria-hidden="true"
         >
-          {braceState.open}
+          {braces.open}
         </span>
         <span>MJC</span>
         <span
-          className="inline-block w-[2ch] text-left text-secondary dark:text-dark-secondary"
-          style={{ opacity: braceState.opacity }}
+          className="inline-block w-[2ch] text-left text-accent"
+          style={{ opacity: braces.opacity }}
           aria-hidden="true"
         >
-          {braceState.close}
+          {braces.close}
         </span>
       </span>
     </a>

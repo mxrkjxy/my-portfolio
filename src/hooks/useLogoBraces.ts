@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
-const BRACE_PAIRS: ReadonlyArray<[string, string]> = [
+const BRACE_PAIRS: [string, string][] = [
   ['<', '/>'],
   ['{', '}'],
   ['[', ']'],
   ['(', ')'],
 ];
 
-const GLITCH_FRAMES: ReadonlyArray<[string, string]> = [
+const GLITCH_FRAMES: [string, string][] = [
   ['/', '//'],
   [':', '::'],
   ['|', '||'],
@@ -16,14 +16,14 @@ const GLITCH_FRAMES: ReadonlyArray<[string, string]> = [
   ['[', '}'],
 ];
 
-export interface LogoBraceState {
+export interface BraceState {
   open: string;
   close: string;
   opacity: number;
 }
 
-export function useLogoBraces(): LogoBraceState {
-  const [braceState, setBraceState] = useState<LogoBraceState>({
+export function useLogoBraces(): BraceState {
+  const [state, setState] = useState<BraceState>({
     open: '<',
     close: '/>',
     opacity: 1,
@@ -37,11 +37,11 @@ export function useLogoBraces(): LogoBraceState {
 
     if (reduceMotion) return;
 
-    let currentIdx = 0;
-    let timeoutId: number | undefined;
     let cancelled = false;
+    let timerId: number | undefined;
+    let currentIdx = 0;
 
-    const runGlitchBurst = () => {
+    function runGlitchBurst() {
       if (cancelled) return;
 
       let nextIdx = currentIdx;
@@ -53,36 +53,41 @@ export function useLogoBraces(): LogoBraceState {
       const steps = 3 + Math.floor(Math.random() * 3);
       let step = 0;
 
-      const tick = () => {
+      function tick() {
         if (cancelled) return;
+
         if (step < steps) {
-          const frame = GLITCH_FRAMES[Math.floor(Math.random() * GLITCH_FRAMES.length)];
+          const frame =
+            GLITCH_FRAMES[Math.floor(Math.random() * GLITCH_FRAMES.length)];
           const dim = Math.random() < 0.45 ? 0.35 : 1;
-          setBraceState({ open: frame[0], close: frame[1], opacity: dim });
+          setState({ open: frame[0], close: frame[1], opacity: dim });
           step += 1;
-          timeoutId = window.setTimeout(tick, 40 + Math.floor(Math.random() * 50));
+          timerId = window.setTimeout(tick, 40 + Math.floor(Math.random() * 50));
         } else {
-          setBraceState({
+          setState({
             open: BRACE_PAIRS[nextIdx][0],
             close: BRACE_PAIRS[nextIdx][1],
             opacity: 1,
           });
-          timeoutId = window.setTimeout(runGlitchBurst, 1400 + Math.floor(Math.random() * 2200));
+          timerId = window.setTimeout(
+            runGlitchBurst,
+            1400 + Math.floor(Math.random() * 2200)
+          );
         }
-      };
+      }
 
       tick();
-    };
+    }
 
-    timeoutId = window.setTimeout(runGlitchBurst, 1600);
+    timerId = window.setTimeout(runGlitchBurst, 1600);
 
     return () => {
       cancelled = true;
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId);
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
       }
     };
   }, []);
 
-  return braceState;
+  return state;
 }
