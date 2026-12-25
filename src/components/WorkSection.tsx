@@ -1,63 +1,67 @@
 import { Check, ExternalLink } from 'lucide-react';
-import { PROJECTS } from '../data/portfolio';
+import { SAMPLE_PROJECTS } from '../data/portfolioData';
 
 export function WorkSection() {
   return (
     <section
       id="my-work"
-      className="scroll-mt-20 py-section-sm lg:py-section-lg border-b border-outline-variant"
+      className="scroll-mt-20 py-section-sm lg:py-section-lg border-b border-outline-variant dark:border-dark-outline-variant"
     >
       <div className="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm max-w-2xl">
-          <span className="font-mono text-mono-sm uppercase text-secondary">{'// My Work'}</span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
+          <span className="font-mono text-mono-sm uppercase text-secondary dark:text-dark-secondary">
+            // My Work
+          </span>
+          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary dark:text-dark-primary">
             Sample projects
           </h2>
-          <p className="font-body text-body-lg text-on-surface-muted">
+          <p className="font-body text-body-lg text-on-surface-muted dark:text-dark-on-surface-muted">
             Simulated work demonstrating how I structure communication and daily workflows.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
-          {PROJECTS.map((project) => (
+          {SAMPLE_PROJECTS.map((project) => (
             <article
-              key={project.id}
-              className="h-full bg-surface-card text-on-surface border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg transition-transform duration-150 ease-out hover:-translate-y-0.5"
+              key={project.title}
+              className="h-full bg-surface-card dark:bg-dark-surface-card text-on-surface-card dark:text-dark-on-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5"
             >
               <div className="flex flex-col gap-gutter-lg">
                 <header className="flex flex-col gap-gutter-sm">
                   <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span
                       role="status"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft border border-accent"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft dark:bg-dark-accent-soft text-on-accent-soft dark:text-dark-on-accent-soft border border-accent"
                     >
                       <span className="font-mono text-mono-sm uppercase">{project.badge}</span>
                     </span>
-                    <span className="font-body text-label-sm text-on-surface-muted">
+                    <span className="font-body text-label-sm text-on-surface-muted dark:text-dark-on-surface-muted">
                       {project.meta}
                     </span>
                   </div>
-                  <h3 className="font-headline text-headline-md text-primary pt-gutter-xs">
+                  <h3 className="font-headline text-headline-md text-primary dark:text-dark-primary pt-gutter-xs">
                     {project.title}
                   </h3>
-                  <p className="font-body text-body-sm text-secondary">{project.subtitle}</p>
+                  <p className="font-body text-body-sm text-secondary dark:text-dark-secondary">
+                    {project.subtitle}
+                  </p>
                 </header>
 
                 <div className="flex flex-col gap-gutter-md">
-                  <p className="font-body text-body-md text-on-surface text-pretty">
+                  <p className="font-body text-body-md text-on-surface dark:text-dark-on-surface text-pretty">
                     {project.description}
                   </p>
 
                   <div className="flex flex-col gap-gutter-xs">
-                    <h4 className="font-body text-label-md uppercase text-secondary">
+                    <h4 className="font-body text-label-md uppercase text-secondary dark:text-dark-secondary">
                       Demonstrated skills
                     </h4>
-                    <ul className="flex flex-col gap-gutter-xs text-on-surface-muted font-body text-body-sm">
+                    <ul className="flex flex-col gap-gutter-xs text-on-surface-muted dark:text-dark-on-surface-muted font-body text-body-sm">
                       {project.skills.map((skill) => (
                         <li key={skill} className="flex items-start gap-gutter-xs">
                           <Check
                             className="w-4 h-4 text-accent shrink-0 mt-0.5"
-                            strokeWidth={2.25}
+                            strokeWidth={2.5}
                             aria-hidden="true"
                           />
                           <span>{skill}</span>
@@ -68,17 +72,16 @@ export function WorkSection() {
                 </div>
               </div>
 
-              <footer className="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <footer className="pt-gutter-md border-t border-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-150 ease-out hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary dark:hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   <span>View Project</span>
                   <ExternalLink
-                    className="w-[18px] h-[18px] text-accent"
-                    strokeWidth={1.75}
+                    className="w-[18px] h-[18px] text-accent dark:text-dark-on-primary"
                     aria-hidden="true"
                   />
                 </a>
