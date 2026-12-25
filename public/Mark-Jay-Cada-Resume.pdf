@@ -1,0 +1,132 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4653 >>
+stream
+0.949 0.710 0.267 rg
+0 784 612 8 re f
+0.188 0.125 0.200 rg
+BT /F2 22 Tf 48 740 Td (Mark Jay Cada) Tj ET
+0.286 0.204 0.302 rg
+BT /F1 11.5 Tf 48 722 Td (Software Engineer & General Virtual Assistant) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9 Tf 48 706 Td (Philippines \(Remote\)  |  markjaycada.va@gmail.com  |  linkedin.com/in/markjaycada  |  github.com/mxrkjxy) Tj ET
+0.894 0.886 0.871 RG 0.8 w
+48 692 m 564 692 l S
+0.949 0.710 0.267 rg
+48 669 3 10 re f
+0.188 0.125 0.200 rg
+BT /F2 11 Tf 57 668 Td (SUMMARY) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 10 Tf 48 650 Td (Software engineer with 5+ years of front-end web development experience building and supporting) Tj ET
+BT /F1 10 Tf 48 636 Td (e-commerce platforms. Bringing structured problem-solving, documentation discipline, and) Tj ET
+BT /F1 10 Tf 48 622 Td (attention to detail to both modern web interfaces and part-time General Virtual Assistant) Tj ET
+BT /F1 10 Tf 48 608 Td (operations support.) Tj ET
+0.949 0.710 0.267 rg
+48 583 3 10 re f
+0.188 0.125 0.200 rg
+BT /F2 11 Tf 57 582 Td (CORE EXPERIENCE & CAPABILITIES) Tj ET
+0.949 0.710 0.267 rg
+BT /F2 9.8 Tf 50 564 Td (-) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 62 564 Td (5+ years developing responsive, accessible e-commerce web interfaces with React,) Tj ET
+BT /F1 9.8 Tf 62 550.5 Td (TypeScript, and modern CSS.) Tj ET
+0.949 0.710 0.267 rg
+BT /F2 9.8 Tf 50 534 Td (-) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 62 534 Td (Legacy codebase modernization \(Backbone.js, Marionette.js, and jQuery toward clean React) Tj ET
+BT /F1 9.8 Tf 62 520.5 Td (and TypeScript patterns\).) Tj ET
+0.949 0.710 0.267 rg
+BT /F2 9.8 Tf 50 504 Td (-) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 62 504 Td (Production support, cross-browser compatibility QA, unit testing with Jest and React) Tj ET
+BT /F1 9.8 Tf 62 490.5 Td (Testing Library, and CI/CD pipelines.) Tj ET
+0.949 0.710 0.267 rg
+BT /F2 9.8 Tf 50 474 Td (-) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 62 474 Td (Structured data entry, spreadsheet trackers, digital file organization, and clear) Tj ET
+BT /F1 9.8 Tf 62 460.5 Td (stakeholder communication.) Tj ET
+0.949 0.710 0.267 rg
+BT /F2 9.8 Tf 50 444 Td (-) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 62 444 Td (Drafting courteous, concise professional correspondence and coordinating daily) Tj ET
+BT /F1 9.8 Tf 62 430.5 Td (administrative workflows.) Tj ET
+0.949 0.710 0.267 rg
+48 407 3 10 re f
+0.188 0.125 0.200 rg
+BT /F2 11 Tf 57 406 Td (SERVICES) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.8 Tf 48 388 Td (Web Development:) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.5 Tf 48 375 Td (Front-end interfaces, e-commerce features, RESTful API integration, bug fixing, maintenance, and) Tj ET
+BT /F1 9.5 Tf 48 362 Td (modernization.) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.8 Tf 48 343 Td (Operations & Admin:) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.5 Tf 48 330 Td (Data entry, information management, Google Sheets/Excel trackers, file organization, and email) Tj ET
+BT /F1 9.5 Tf 48 317 Td (support.) Tj ET
+0.949 0.710 0.267 rg
+48 295 3 10 re f
+0.188 0.125 0.200 rg
+BT /F2 11 Tf 57 294 Td (SKILLS & TOOLS) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.5 Tf 48 276 Td (Languages & Front-End:) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9.2 Tf 48 263.5 Td (JavaScript \(ES6+\), TypeScript, HTML5, CSS3/SCSS, Python, React, Redux, Angular, Tailwind CSS) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.5 Tf 48 247.5 Td (Back-End, Testing & DevOps:) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9.2 Tf 48 235 Td (Node.js, RESTful APIs, Firebase, Jest, React Testing Library, Git, GitHub, GitLab, Jenkins, Jira) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.5 Tf 48 219 Td (Workspace & Productivity:) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9.2 Tf 48 206.5 Td (Google Workspace \(Docs, Sheets, Gmail, Drive\), Microsoft Office \(Excel, Word, PowerPoint, Outlook\),) Tj ET
+BT /F1 9.2 Tf 48 194.5 Td (Figma, Canva) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.5 Tf 48 178.5 Td (AI Assistants & Practices:) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9.2 Tf 48 166 Td (ChatGPT, Claude, Gemini, Kiro, AIDLC, AI-assisted coding and workflow automation) Tj ET
+0.188 0.125 0.200 rg
+BT /F2 9.5 Tf 48 150 Td (Currently Learning:) Tj ET
+0.388 0.361 0.388 rg
+BT /F1 9.2 Tf 48 137.5 Td (Java, Spring, Spring Boot, Next.js, Bookkeeping fundamentals, QuickBooks Online) Tj ET
+0.949 0.710 0.267 rg
+48 116.5 3 10 re f
+0.188 0.125 0.200 rg
+BT /F2 11 Tf 57 115.5 Td (WORKING VALUES) Tj ET
+0.161 0.145 0.169 rg
+BT /F1 9.8 Tf 48 97.5 Td (Accuracy | Organization | Communication | Adaptability | Continuous Improvement) Tj ET
+0.894 0.886 0.871 RG 0.6 w
+48 54 m 564 54 l S
+0.388 0.361 0.388 rg
+BT /F1 8 Tf 48 40 Td (Mark Jay Cada  |  Portfolio Resume Summary  |  markjaycada.va@gmail.com) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004956 00000 n 
+0000005026 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5101
+%%EOF

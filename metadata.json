@@ -1,6 +1,6 @@
 {
   "name": "Mark Jay Cada — Portfolio",
-  "description": "Software Engineer & General Virtual Assistant portfolio featuring front-end development services, operations support, digital tools, sample projects, and light/dark themes.",
+  "description": "Front-end web development & dependable operations support portfolio for Mark Jay Cada, a software engineer and General Virtual Assistant based in the Philippines.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
