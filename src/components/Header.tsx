@@ -1,49 +1,89 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
-import { NAV_ITEMS, type NavSectionKey } from '../data/portfolioData';
-import { GlitchLogo } from './GlitchLogo';
+import { NAV_ITEMS } from '../data/portfolio';
+import { GlitchLogo, type BraceState } from './GlitchLogo';
 
 interface HeaderProps {
-  activeNav: NavSectionKey;
-  isDark: boolean;
+  activeSection: string;
+  theme: 'light' | 'dark';
+  braces: BraceState;
   onToggleTheme: () => void;
-  brace: { open: string; close: string; opacity: number };
+  onNavSelect: (sectionId: string) => void;
 }
 
-export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps) {
+export function Header({
+  activeSection,
+  theme,
+  braces,
+  onToggleTheme,
+  onNavSelect,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [squeezingId, setSqueezingId] = useState<string | null>(null);
+  const squeezeTimerRef = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  const isDark = theme === 'dark';
+  const themeLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  const themeIcon = isDark ? 'light_mode' : 'dark_mode';
+
+  useEffect(() => {
+    return () => {
+      if (squeezeTimerRef.current !== null) {
+        window.clearTimeout(squeezeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
-    const handleDocClick = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+    function handleClickOutside(event: MouseEvent) {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setMobileMenuOpen(false);
       }
-    };
+    }
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    }
 
-    const mdQuery = window.matchMedia?.('(min-width: 768px)');
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setMobileMenuOpen(false);
-    };
+    const mdQuery = window.matchMedia ? window.matchMedia('(min-width: 768px)') : null;
+    function handleResize(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setMobileMenuOpen(false);
+      }
+    }
 
-    document.addEventListener('click', handleDocClick);
+    document.addEventListener('click', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
-    mdQuery?.addEventListener?.('change', handleMediaChange);
+    if (mdQuery?.addEventListener) {
+      mdQuery.addEventListener('change', handleResize);
+    }
 
     return () => {
-      document.removeEventListener('click', handleDocClick);
+      document.removeEventListener('click', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
-      mdQuery?.removeEventListener?.('change', handleMediaChange);
+      if (mdQuery?.removeEventListener) {
+        mdQuery.removeEventListener('change', handleResize);
+      }
     };
   }, [mobileMenuOpen]);
 
-  const themeLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  function triggerNavClick(sectionId: string) {
+    onNavSelect(sectionId);
+    setSqueezingId(null);
+    if (squeezeTimerRef.current !== null) {
+      window.clearTimeout(squeezeTimerRef.current);
+    }
+    window.requestAnimationFrame(() => {
+      setSqueezingId(sectionId);
+      squeezeTimerRef.current = window.setTimeout(() => {
+        setSqueezingId(null);
+      }, 300);
+    });
+  }
 
   return (
     <>
@@ -52,7 +92,13 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
         className="sticky top-0 z-50 bg-surface dark:bg-dark-surface border-b border-outline-variant dark:border-dark-outline-variant"
       >
         <div className="max-w-6xl mx-auto px-page-margin h-20 flex items-center justify-between md:gap-4 lg:gap-gutter-lg">
-          <GlitchLogo brace={brace} />
+          <GlitchLogo
+            braces={braces}
+            onNavigate={() => {
+              onNavSelect('home');
+              setMobileMenuOpen(false);
+            }}
+          />
 
           {/* Desktop Navigation */}
           <nav
@@ -60,29 +106,31 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
             className="hidden md:flex items-center md:gap-1.5 lg:gap-gutter-md"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item.key;
+              const isActive = activeSection === item.id;
+              const isSqueezing = squeezingId === item.id;
               return (
                 <a
-                  key={item.key}
+                  key={item.id}
                   href={item.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`whitespace-nowrap shrink-0 inline-flex items-baseline gap-0.5 font-body text-label-lg py-1 md:px-0.5 lg:px-1 transition-colors duration-150 ease-out hover:text-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent rounded ${
+                  onClick={() => triggerNavClick(item.id)}
+                  className={`nav-link ${isSqueezing ? 'is-squeezing' : ''} whitespace-nowrap shrink-0 inline-flex items-baseline gap-0.5 font-body text-label-lg py-1 md:px-0.5 lg:px-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent rounded ${
                     isActive
                       ? 'text-primary dark:text-dark-primary'
-                      : 'text-on-surface-muted dark:text-dark-on-surface-muted'
+                      : 'text-on-surface-muted dark:text-dark-on-surface-muted hover:text-primary dark:hover:text-dark-primary'
                   }`}
                 >
                   <span
-                    className={`font-mono text-accent transition-opacity duration-150 ease-out ${
+                    className={`nav-brace font-mono text-accent transition-opacity duration-state-change ease-state-change ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                     aria-hidden="true"
                   >
                     {'{'}
                   </span>
-                  <span>{item.label}</span>
+                  <span className="nav-label">{item.label}</span>
                   <span
-                    className={`font-mono text-accent transition-opacity duration-150 ease-out ${
+                    className={`nav-brace font-mono text-accent transition-opacity duration-state-change ease-state-change ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                     aria-hidden="true"
@@ -98,18 +146,17 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
               onClick={onToggleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="md:ml-1.5 lg:ml-0 inline-flex items-center justify-center w-10 h-10 shrink-0 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-150 ease-out hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
+              className="md:ml-1.5 lg:ml-0 inline-flex items-center justify-center w-10 h-10 shrink-0 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
             >
-              {isDark ? (
-                <Sun className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <Moon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-              )}
+              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                {themeIcon}
+              </span>
             </button>
 
             <a
               href="#contact"
-              className="md:ml-2 lg:ml-0 whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-sm md:px-3.5 lg:px-5 py-2.5 rounded bg-accent text-on-accent font-body text-label-lg transition-colors duration-150 ease-out hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:ring-offset-2"
+              onClick={() => onNavSelect('contact')}
+              className="md:ml-2 lg:ml-0 whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-sm md:px-3.5 lg:px-5 py-2.5 rounded bg-accent text-on-accent font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent-soft dark:hover:bg-dark-accent-soft dark:hover:text-dark-on-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <span>Let&apos;s Connect</span>
             </a>
@@ -122,15 +169,15 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
               onClick={onToggleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-150 ease-out hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
             >
-              {isDark ? (
-                <Sun className="w-5 h-5 pointer-events-none" strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <Moon className="w-5 h-5 pointer-events-none" strokeWidth={1.8} aria-hidden="true" />
-              )}
+              <span
+                className="material-symbols-outlined text-title-lg pointer-events-none"
+                aria-hidden="true"
+              >
+                {themeIcon}
+              </span>
             </button>
-
             <button
               type="button"
               onClick={(e) => {
@@ -140,13 +187,14 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-150 ease-out hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 touch-manipulation rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent cursor-pointer"
             >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5 pointer-events-none" strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5 pointer-events-none" strokeWidth={1.8} aria-hidden="true" />
-              )}
+              <span
+                className="material-symbols-outlined text-title-lg pointer-events-none"
+                aria-hidden="true"
+              >
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
@@ -160,30 +208,34 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-gutter-xs">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeNav === item.key;
+                const isActive = activeSection === item.id;
+                const isSqueezing = squeezingId === item.id;
                 return (
                   <a
-                    key={item.key}
+                    key={item.id}
                     href={item.href}
                     aria-current={isActive ? 'true' : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`w-full min-h-[44px] flex items-baseline gap-0.5 font-body text-body-md px-3 py-2.5 rounded hover:bg-surface-container dark:hover:bg-dark-surface-container hover:text-primary dark:hover:text-dark-primary transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent ${
+                    onClick={() => {
+                      triggerNavClick(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`nav-link ${isSqueezing ? 'is-squeezing' : ''} w-full min-h-[44px] flex items-baseline gap-0.5 font-body text-body-md px-3 py-2.5 rounded hover:bg-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent ${
                       isActive
                         ? 'text-primary dark:text-dark-primary'
-                        : 'text-on-surface-muted dark:text-dark-on-surface-muted'
+                        : 'text-on-surface-muted dark:text-dark-on-surface-muted hover:text-primary dark:hover:text-dark-primary'
                     }`}
                   >
                     <span
-                      className={`font-mono text-accent transition-opacity duration-150 ease-out ${
+                      className={`nav-brace font-mono text-accent transition-opacity duration-state-change ease-state-change ${
                         isActive ? 'opacity-100' : 'opacity-0'
                       }`}
                       aria-hidden="true"
                     >
                       {'{'}
                     </span>
-                    <span>{item.label}</span>
+                    <span className="nav-label">{item.label}</span>
                     <span
-                      className={`font-mono text-accent transition-opacity duration-150 ease-out ${
+                      className={`nav-brace font-mono text-accent transition-opacity duration-state-change ease-state-change ${
                         isActive ? 'opacity-100' : 'opacity-0'
                       }`}
                       aria-hidden="true"
@@ -196,8 +248,11 @@ export function Header({ activeNav, isDark, onToggleTheme, brace }: HeaderProps)
 
               <a
                 href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent text-on-accent font-body text-label-lg text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:ring-offset-2"
+                onClick={() => {
+                  onNavSelect('contact');
+                  setMobileMenuOpen(false);
+                }}
+                className="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent text-on-accent font-body text-label-lg text-center hover:bg-accent-soft dark:hover:bg-dark-accent-soft dark:hover:text-dark-on-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <span>Let&apos;s Connect</span>
               </a>
