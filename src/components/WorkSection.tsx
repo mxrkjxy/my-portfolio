@@ -1,5 +1,4 @@
-import { Check, ExternalLink } from 'lucide-react';
-import { SAMPLE_PROJECTS } from '../data/portfolio';
+import { WORK_CONTENT } from '../data/portfolioData';
 
 export function WorkSection() {
   return (
@@ -9,19 +8,19 @@ export function WorkSection() {
     >
       <div className="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm max-w-2xl">
-          <span className="font-mono text-mono-sm uppercase text-secondary">// My Work</span>
+          <span className="font-mono text-mono-sm uppercase text-secondary">
+            {WORK_CONTENT.kicker}
+          </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
-            Sample projects
+            {WORK_CONTENT.heading}
           </h2>
-          <p className="font-body text-body-lg text-on-surface-muted">
-            Simulated work demonstrating how I structure communication and daily workflows.
-          </p>
+          <p className="font-body text-body-lg text-on-surface-muted">{WORK_CONTENT.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
-          {SAMPLE_PROJECTS.map((project) => (
+          {WORK_CONTENT.projects.map((project) => (
             <article
-              key={project.id}
+              key={project.title}
               className="h-full bg-surface-card text-on-surface-card border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5"
             >
               <div className="flex flex-col gap-gutter-lg">
@@ -52,16 +51,17 @@ export function WorkSection() {
 
                   <div className="flex flex-col gap-gutter-xs">
                     <h4 className="font-body text-label-md uppercase text-secondary">
-                      Demonstrated skills
+                      {WORK_CONTENT.demonstratedSkillsLabel}
                     </h4>
                     <ul className="flex flex-col gap-gutter-xs text-on-surface-muted font-body text-body-sm">
                       {project.skills.map((skill) => (
                         <li key={skill} className="flex items-start gap-gutter-xs">
-                          <Check
-                            className="w-4 h-4 text-accent shrink-0 mt-0.5"
-                            strokeWidth={2.5}
+                          <span
+                            className="material-symbols-outlined text-title-md text-accent shrink-0"
                             aria-hidden="true"
-                          />
+                          >
+                            check_small
+                          </span>
                           <span>{skill}</span>
                         </li>
                       ))}
@@ -72,17 +72,18 @@ export function WorkSection() {
 
               <footer className="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
                 <a
-                  href={project.url}
+                  href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"
                 >
-                  <span>View Project</span>
-                  <ExternalLink
-                    className="w-[18px] h-[18px] text-accent dark:text-on-primary"
-                    strokeWidth={1.75}
+                  <span>{WORK_CONTENT.viewProjectLabel}</span>
+                  <span
+                    className="material-symbols-outlined text-title-md text-accent dark:text-on-primary"
                     aria-hidden="true"
-                  />
+                  >
+                    open_in_new
+                  </span>
                 </a>
               </footer>
             </article>

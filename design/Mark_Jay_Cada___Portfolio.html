@@ -1,7 +1,52 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mark Jay Cada — General Virtual Assistant</title>
+  <title>Mark Jay Cada — Portfolio</title>
+  <meta name="description" content="Portfolio of Mark Jay Cada — Software Engineer with 5+ years of front-end web development experience and dependable remote operations, data entry, and administrative support.">
+  <meta name="author" content="Mark Jay Cada">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mxrkjxy.github.io/my-portfolio/">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18111A" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mxrkjxy.github.io/my-portfolio/">
+  <meta property="og:title" content="Mark Jay Cada — Portfolio">
+  <meta property="og:description" content="Software engineer with 5+ years of front-end web development experience and dependable remote operations, data entry, and administrative support.">
+  <meta property="og:site_name" content="Mark Jay Cada — Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mark Jay Cada — Portfolio">
+  <meta name="twitter:description" content="Software engineer with 5+ years of front-end web development experience and dependable remote operations, data entry, and administrative support.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mark Jay Cada",
+    "url": "https://mxrkjxy.github.io/my-portfolio/",
+    "jobTitle": "Software Engineer & Virtual Assistant",
+    "description": "Software engineer with 5+ years of front-end web development experience offering web development and dependable remote operations, data entry, and administrative support.",
+    "email": "mailto:markjaycada.va@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "PH"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/markjaycada/",
+      "https://github.com/mxrkjxy"
+    ],
+    "knowsAbout": [
+      "Front-End Development",
+      "Full-Stack Development",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Virtual Assistance",
+      "Data Entry",
+      "Spreadsheet Management",
+      "Administrative Support"
+    ]
+  }
+  </script>
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="98577269f2ce905b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
@@ -171,12 +216,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .nav-link.is-squeezing span[data-design-text-token] {
       animation: nav-word-squeeze 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    #eng-stack-more > div {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #eng-stack-more.is-visible > div {
+      opacity: 1;
+      transform: translateY(0);
+    }
     @media (prefers-reduced-motion: reduce) {
       .hero-cursor,
       .nav-link.is-squeezing .nav-brace:first-child,
       .nav-link.is-squeezing .nav-brace:last-child,
       .nav-link.is-squeezing span[data-design-text-token] {
         animation: none;
+      }
+      #eng-stack-more > div,
+      #eng-stack-fade {
+        transition: none;
+        transform: none;
       }
     }
   </style>
@@ -780,6 +839,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
+          <div class="relative">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-lg gap-y-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
               <h4 class="font-mono text-mono-sm uppercase text-secondary" data-design-text-token="mono-sm">Languages</h4>
@@ -879,6 +939,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
             </div>
+          </div>
+          <div id="eng-stack-fade" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-card via-surface-card/80 to-transparent transition-opacity duration-300 ease-out opacity-100"></div>
           </div>
 
           <button id="eng-stack-toggle" type="button" aria-expanded="false" aria-controls="eng-stack-more" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded border border-outline-variant bg-surface-card text-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent">
@@ -1054,7 +1116,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <div class="flex items-start gap-gutter-md">
-                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">link</span>
+                <svg class="w-5 h-5 text-accent shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
                 <div class="flex flex-col">
                   <dt class="font-body text-label-sm uppercase text-on-plum-muted" data-design-text-token="label-sm">LinkedIn</dt>
                   <dd class="font-body text-body-md text-on-primary" data-design-text-token="body-md"><a href="https://www.linkedin.com/in/markjaycada/" target="_blank" rel="noopener noreferrer" class="hover:underline">linkedin.com/in/markjaycada</a></dd>
@@ -1211,21 +1275,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var engToggle = document.getElementById('eng-stack-toggle');
       var engMore = document.getElementById('eng-stack-more');
+      var engFade = document.getElementById('eng-stack-fade');
       var engLabel = document.getElementById('eng-stack-toggle-label');
       var engIcon = document.getElementById('eng-stack-toggle-icon');
+      var engCollapseTimer = null;
       if (engToggle && engMore) {
         engToggle.addEventListener('click', function () {
           var isExpanded = engToggle.getAttribute('aria-expanded') === 'true';
           var nextExpanded = !isExpanded;
+          var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           engToggle.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
-          engMore.classList.toggle('hidden', !nextExpanded);
-          engMore.classList.toggle('contents', nextExpanded);
-          engMore.style.display = nextExpanded ? 'contents' : '';
           if (engLabel) {
             engLabel.textContent = nextExpanded ? 'Show less' : 'Show full stack (6 more)';
           }
           if (engIcon) {
             engIcon.textContent = nextExpanded ? 'expand_less' : 'expand_more';
+          }
+          if (engFade) {
+            engFade.classList.toggle('opacity-0', nextExpanded);
+            engFade.classList.toggle('opacity-100', !nextExpanded);
+          }
+          if (engCollapseTimer) {
+            clearTimeout(engCollapseTimer);
+            engCollapseTimer = null;
+          }
+          if (nextExpanded) {
+            engMore.classList.remove('hidden');
+            engMore.classList.add('contents');
+            engMore.style.display = 'contents';
+            if (reducedMotion) {
+              engMore.classList.add('is-visible');
+            } else {
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  engMore.classList.add('is-visible');
+                });
+              });
+            }
+          } else {
+            engMore.classList.remove('is-visible');
+            if (reducedMotion) {
+              engMore.classList.add('hidden');
+              engMore.classList.remove('contents');
+              engMore.style.display = '';
+            } else {
+              engCollapseTimer = setTimeout(function () {
+                engMore.classList.add('hidden');
+                engMore.classList.remove('contents');
+                engMore.style.display = '';
+                engCollapseTimer = null;
+              }, 240);
+            }
           }
         });
       }
@@ -1236,6 +1336,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ['bg-surface-container-low', 'bg-dark-surface-container-low'],
         ['bg-surface-container', 'bg-dark-surface-container'],
         ['bg-surface-card', 'bg-dark-surface-card'],
+        ['from-surface-card', 'from-dark-surface-card'],
+        ['via-surface-card/80', 'via-dark-surface-card/80'],
         ['text-on-surface', 'text-dark-on-surface'],
         ['text-on-surface-card', 'text-dark-on-surface-card'],
         ['text-on-surface-container', 'text-dark-on-surface-container'],
