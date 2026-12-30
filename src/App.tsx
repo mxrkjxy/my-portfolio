@@ -98,6 +98,10 @@ export default function App() {
       ? DRAWER_THEME_COLOR[theme]
       : PAGE_THEME_COLOR[theme][activePage];
     setBrowserThemeColor(color);
+    const timer = window.setTimeout(() => {
+      setBrowserThemeColor(color);
+    }, 550);
+    return () => window.clearTimeout(timer);
   }, [theme, activePage, mobileMenuOpen]);
 
   const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {

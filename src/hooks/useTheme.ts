@@ -40,18 +40,19 @@ function getInitialTheme(): ThemeMode {
 
 export function setBrowserThemeColor(color: string) {
   if (typeof document === 'undefined') return;
-  let meta = document.getElementById('theme-color-meta') as HTMLMetaElement | null;
-  if (!meta) {
-    meta = document.querySelector('meta[name="theme-color"]');
+  const existing = document.querySelectorAll('meta[name="theme-color"]');
+  existing.forEach((node) => node.remove());
+
+  const meta = document.createElement('meta');
+  meta.id = 'theme-color-meta';
+  meta.name = 'theme-color';
+  meta.content = color;
+  document.head.appendChild(meta);
+
+  document.documentElement.style.backgroundColor = color;
+  if (document.body) {
+    document.body.style.backgroundColor = color;
   }
-  if (!meta) {
-    meta = document.createElement('meta');
-    meta.id = 'theme-color-meta';
-    meta.name = 'theme-color';
-    document.head.appendChild(meta);
-  }
-  meta.removeAttribute('media');
-  meta.setAttribute('content', color);
 }
 
 export function useTheme() {
@@ -60,6 +61,7 @@ export function useTheme() {
   useEffect(() => {
     const isDark = theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 
     const faviconEl = document.getElementById('site-favicon');
     if (faviconEl) {

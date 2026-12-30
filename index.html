@@ -192,12 +192,15 @@
           var saved = localStorage.getItem('mjc-theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = saved === 'dark' || (!saved && prefersDark);
+          var bg = isDark ? '#17151B' : '#FAF8FC';
           if (isDark) {
             document.documentElement.classList.add('dark');
           }
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          document.documentElement.style.backgroundColor = bg;
           var meta = document.getElementById('theme-color-meta');
           if (meta) {
-            meta.setAttribute('content', isDark ? '#17151B' : '#FAF8FC');
+            meta.setAttribute('content', bg);
           }
         } catch (e) {}
       })();
