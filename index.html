@@ -24,8 +24,7 @@
     <link rel="canonical" href="https://markjay.vercel.app/" />
     <link rel="sitemap" type="application/xml" href="https://markjay.vercel.app/sitemap.xml" />
     <link rel="manifest" href="./site.webmanifest" />
-    <meta name="theme-color" content="#FAF8FC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17151B" media="(prefers-color-scheme: dark)" />
+    <meta id="theme-color-meta" name="theme-color" content="#FAF8FC" />
 
     <!-- OpenGraph Social Share Card -->
     <meta property="og:type" content="website" />
@@ -192,8 +191,13 @@
         try {
           var saved = localStorage.getItem('mjc-theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
             document.documentElement.classList.add('dark');
+          }
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#17151B' : '#FAF8FC');
           }
         } catch (e) {}
       })();

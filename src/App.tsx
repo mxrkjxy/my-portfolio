@@ -16,7 +16,7 @@ import { Sidebar } from './components/Sidebar';
 import { ToolsSection } from './components/ToolsSection';
 import { WhatIDoSection } from './components/WhatIDoSection';
 import { SITE_META, type NavSectionKey } from './data/portfolioData';
-import { useTheme } from './hooks/useTheme';
+import { setBrowserThemeColor, useTheme, type ThemeMode } from './hooks/useTheme';
 
 const VALID_PAGES = new Set<NavSectionKey>([
   'home',
@@ -39,6 +39,30 @@ const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
   'what-i-do': 'bg-surface-container-low',
   tools: 'bg-surface-container',
   contact: 'bg-surface',
+};
+
+const PAGE_THEME_COLOR: Record<ThemeMode, Record<NavSectionKey, string>> = {
+  light: {
+    home: '#FAF8FC',
+    profile: '#FFFFFF',
+    experience: '#FAF8FC',
+    'what-i-do': '#FFFFFF',
+    tools: '#F2EFF7',
+    contact: '#FAF8FC',
+  },
+  dark: {
+    home: '#17151B',
+    profile: '#1C1922',
+    experience: '#17151B',
+    'what-i-do': '#1C1922',
+    tools: '#211D25',
+    contact: '#17151B',
+  },
+};
+
+const DRAWER_THEME_COLOR: Record<ThemeMode, string> = {
+  light: '#F2EFF7',
+  dark: '#211D25',
 };
 
 function resolveHash(): { page: NavSectionKey; subAnchor: string | null } {
@@ -68,6 +92,13 @@ export default function App() {
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [expandSidebarSignal, setExpandSidebarSignal] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const color = mobileMenuOpen
+      ? DRAWER_THEME_COLOR[theme]
+      : PAGE_THEME_COLOR[theme][activePage];
+    setBrowserThemeColor(color);
+  }, [theme, activePage, mobileMenuOpen]);
 
   const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {
     setActivePage(section);

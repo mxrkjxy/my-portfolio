@@ -38,6 +38,22 @@ function getInitialTheme(): ThemeMode {
   return 'light';
 }
 
+export function setBrowserThemeColor(color: string) {
+  if (typeof document === 'undefined') return;
+  let meta = document.getElementById('theme-color-meta') as HTMLMetaElement | null;
+  if (!meta) {
+    meta = document.querySelector('meta[name="theme-color"]');
+  }
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.id = 'theme-color-meta';
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.removeAttribute('media');
+  meta.setAttribute('content', color);
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
 
