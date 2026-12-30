@@ -1,0 +1,231 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAnimatedBraces } from './components/AnimatedLogo';
+import { BackToTop } from './components/BackToTop';
+import { ContactSection } from './components/ContactSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { HeroSection } from './components/HeroSection';
+import { NextSectionLink } from './components/NextSectionLink';
+import { PageHeader } from './components/PageHeader';
+import { ProfileSection } from './components/ProfileSection';
+import { Sidebar } from './components/Sidebar';
+import { ToolsSection } from './components/ToolsSection';
+import { WhatIDoSection } from './components/WhatIDoSection';
+import { SITE_META, type NavSectionKey } from './data/portfolioData';
+import { useTheme } from './hooks/useTheme';
+
+const VALID_PAGES = new Set<NavSectionKey>([
+  'home',
+  'profile',
+  'experience',
+  'what-i-do',
+  'tools',
+  'contact',
+]);
+
+const SUB_ANCHOR_TO_PAGE: Record<string, NavSectionKey> = {
+  'track-frontend-dev': 'what-i-do',
+  'track-engineering-delivery': 'what-i-do',
+};
+
+const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
+  home: 'bg-surface',
+  profile: 'bg-surface-container-low',
+  experience: 'bg-surface',
+  'what-i-do': 'bg-surface-container-low',
+  tools: 'bg-surface-container',
+  contact: 'bg-surface',
+};
+
+function resolveHash(): { page: NavSectionKey; subAnchor: string | null } {
+  if (typeof window === 'undefined') {
+    return { page: 'home', subAnchor: null };
+  }
+  const raw = window.location.hash.replace(/^#/, '').trim();
+  if (!raw || raw === 'main-content') {
+    return { page: 'home', subAnchor: null };
+  }
+  if (raw in SUB_ANCHOR_TO_PAGE) {
+    return { page: SUB_ANCHOR_TO_PAGE[raw], subAnchor: raw };
+  }
+  if (VALID_PAGES.has(raw as NavSectionKey)) {
+    return { page: raw as NavSectionKey, subAnchor: null };
+  }
+  return { page: 'home', subAnchor: null };
+}
+
+export default function App() {
+  const { theme, toggleTheme } = useTheme();
+  const braces = useAnimatedBraces();
+
+  const [activePage, setActivePage] = useState<NavSectionKey>(() => resolveHash().page);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {
+    setActivePage(section);
+    setMobileMenuOpen(false);
+
+    if (typeof window !== 'undefined') {
+      const nextHash = subAnchor ? `#${subAnchor}` : `#${section}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+
+      if (subAnchor) {
+        window.requestAnimationFrame(() => {
+          const target = document.getElementById(subAnchor);
+          if (target) {
+            const reduceMotion =
+              window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          } else {
+            mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        });
+      } else {
+        mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const { page, subAnchor } = resolveHash();
+    setActivePage(page);
+    if (subAnchor) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(subAnchor)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
+
+    const onHashChange = () => {
+      const resolved = resolveHash();
+      setActivePage(resolved.page);
+      if (resolved.subAnchor) {
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById(resolved.subAnchor!)
+            ?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        });
+      } else {
+        mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el) return;
+    const onScroll = () => setShowBackToTop(el.scrollTop > 400);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [activePage]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobileMenuOpen(false);
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
+  const handleBackToTop = useCallback(() => {
+    const reduceMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    mainRef.current?.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, []);
+
+  const renderPage = () => {
+    switch (activePage) {
+      case 'profile':
+        return <ProfileSection />;
+      case 'experience':
+        return <ExperienceSection />;
+      case 'what-i-do':
+        return <WhatIDoSection />;
+      case 'tools':
+        return <ToolsSection />;
+      case 'contact':
+        return <ContactSection />;
+      case 'home':
+      default:
+        return <HeroSection onNavClick={navigateTo} />;
+    }
+  };
+
+  return (
+    <div className="h-full flex flex-row overflow-hidden bg-surface text-on-surface font-body">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-[10px] focus:bg-accent focus:text-on-accent focus:font-body focus:text-label-lg focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        {SITE_META.skipToContentLabel}
+      </a>
+
+      <Sidebar
+        activeNav={activePage}
+        onNavClick={navigateTo}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        braces={braces}
+        mobileOpen={mobileMenuOpen}
+        onMobileClose={() => setMobileMenuOpen(false)}
+      />
+
+      <div className="flex-1 min-w-0 md:min-w-[calc(100vw-60px)] lg:min-w-0 h-full min-h-0 flex flex-col overflow-hidden">
+        <PageHeader
+          activePage={activePage}
+          bgClass={PAGE_BG_CLASS[activePage]}
+          onConnectClick={() => navigateTo('contact')}
+          mobileMenuOpen={mobileMenuOpen}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
+
+        <main
+          ref={mainRef}
+          id="main-content"
+          tabIndex={-1}
+          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col focus:outline-none ${PAGE_BG_CLASS[activePage]}`}
+        >
+          <div key={activePage} className="page-enter flex-1 flex flex-col">
+            {renderPage()}
+            <NextSectionLink currentPage={activePage} onNavClick={navigateTo} />
+          </div>
+        </main>
+      </div>
+
+      <BackToTop visible={showBackToTop} onClick={handleBackToTop} />
+    </div>
+  );
+}
