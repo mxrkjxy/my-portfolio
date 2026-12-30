@@ -107,7 +107,7 @@ export function ToolsSection() {
                 className="material-symbols-outlined text-title-lg text-primary"
                 aria-hidden="true"
               >
-                terminal
+                stack
               </span>
               <h3 className="font-title text-title-md text-primary">
                 {TOOLS_CONTENT.stackHeading}

@@ -100,7 +100,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'profile', href: '#profile', label: 'Profile', icon: 'person' },
   { id: 'experience', href: '#experience', label: 'Experience', icon: 'work' },
   { id: 'what-i-do', href: '#what-i-do', label: 'What I Do', icon: 'code' },
-  { id: 'tools', href: '#tools', label: 'Tech Stack', icon: 'terminal' },
+  { id: 'tools', href: '#tools', label: 'Tech Stack', icon: 'stack' },
   { id: 'contact', href: '#contact', label: 'Contact', icon: 'mail' },
 ];
 
