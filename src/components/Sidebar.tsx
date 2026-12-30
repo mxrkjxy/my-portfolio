@@ -29,6 +29,9 @@ interface SidebarProps {
   braces: { open: string; close: string; opacity: number };
   mobileOpen?: boolean;
   onMobileClose?: () => void;
+  hidden?: boolean;
+  onHiddenChange?: (hidden: boolean) => void;
+  expandSignal?: number;
 }
 
 function ThemeSwitch({
@@ -144,6 +147,8 @@ const MIN_MAIN_CONTENT_WIDTH = 640;
 const COLLAPSED_DESKTOP_WIDTH = 68;
 const COLLAPSE_DRAG_THRESHOLD = 196;
 const EXPAND_DRAG_THRESHOLD = 216;
+const HIDE_DRAG_THRESHOLD = 32;
+const SHOW_RAIL_DRAG_THRESHOLD = 24;
 
 function computeMaxSidebarWidth(viewportWidth: number): number {
   const byRatio = Math.floor(viewportWidth * 0.34);
@@ -201,6 +206,9 @@ export function Sidebar({
   braces,
   mobileOpen = false,
   onMobileClose,
+  hidden = false,
+  onHiddenChange,
+  expandSignal = 0,
 }: SidebarProps) {
   const [isMobile, setIsMobile] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -228,7 +236,10 @@ export function Sidebar({
   const dragLeftRef = useRef(0);
   const latestWidthRef = useRef(sidebarWidth);
   const collapsedRef = useRef(collapsed);
+  const hiddenRef = useRef(hidden);
+  const prevExpandSignalRef = useRef(expandSignal);
 
+  const isEffectivelyHidden = isDesktop && hidden;
   const effectiveCollapsed = isMobile ? false : collapsed;
   const isDark = theme === 'dark';
   const themeLabel = isDark
@@ -238,26 +249,26 @@ export function Sidebar({
   const railTooltip = useTooltip({
     placement: 'right',
     offset: 12,
-    disabled: isMobile || !effectiveCollapsed || isResizing,
+    disabled: isMobile || isEffectivelyHidden || !effectiveCollapsed || isResizing,
   });
 
   const collapseTooltip = useTooltip({
     placement: 'bottom',
     label: SIDEBAR_CONTENT.collapseLabel,
-    disabled: isMobile || effectiveCollapsed || isResizing,
+    disabled: isMobile || isEffectivelyHidden || effectiveCollapsed || isResizing,
   });
 
   const themeTooltip = useTooltip({
     placement: 'top',
     label: themeLabel,
-    disabled: (isMobile && !mobileOpen) || effectiveCollapsed || isResizing,
+    disabled: (isMobile && !mobileOpen) || isEffectivelyHidden || effectiveCollapsed || isResizing,
   });
 
   const resizeTooltip = useTooltip({
     placement: 'right',
     offset: 12,
     label: 'Drag to resize sidebar (double-click to reset)',
-    disabled: isResizing || !isDesktop,
+    disabled: isResizing || !isDesktop || isEffectivelyHidden,
     followCursorY: true,
   });
 
@@ -271,6 +282,21 @@ export function Sidebar({
   useEffect(() => {
     collapsedRef.current = collapsed;
   }, [collapsed]);
+
+  useEffect(() => {
+    hiddenRef.current = hidden;
+  }, [hidden]);
+
+  useEffect(() => {
+    if (expandSignal !== prevExpandSignalRef.current) {
+      prevExpandSignalRef.current = expandSignal;
+      if (isDesktop) {
+        hiddenRef.current = false;
+        collapsedRef.current = false;
+        setCollapsed(false);
+      }
+    }
+  }, [expandSignal, isDesktop]);
 
   const persistWidth = useCallback((width: number) => {
     try {
@@ -292,6 +318,8 @@ export function Sidebar({
       setCollapsed(!e.matches);
       if (!e.matches) {
         setIsResizing(false);
+        hiddenRef.current = false;
+        onHiddenChange?.(false);
       }
     };
     setIsMobile(!mqTablet.matches);
@@ -304,7 +332,7 @@ export function Sidebar({
         mqDesktop.removeEventListener('change', onDesktopChange);
       };
     }
-  }, []);
+  }, [onHiddenChange]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -329,7 +357,30 @@ export function Sidebar({
       const rawWidth = e.clientX - dragLeftRef.current;
       const currentMax = computeMaxSidebarWidth(window.innerWidth);
 
+      if (hiddenRef.current) {
+        if (rawWidth >= EXPAND_DRAG_THRESHOLD) {
+          const nextWidth = clampSidebarWidth(rawWidth, currentMax);
+          hiddenRef.current = false;
+          collapsedRef.current = false;
+          onHiddenChange?.(false);
+          setCollapsed(false);
+          latestWidthRef.current = nextWidth;
+          setSidebarWidth(nextWidth);
+        } else if (rawWidth >= SHOW_RAIL_DRAG_THRESHOLD) {
+          hiddenRef.current = false;
+          collapsedRef.current = true;
+          onHiddenChange?.(false);
+          setCollapsed(true);
+        }
+        return;
+      }
+
       if (collapsedRef.current) {
+        if (rawWidth < HIDE_DRAG_THRESHOLD) {
+          hiddenRef.current = true;
+          onHiddenChange?.(true);
+          return;
+        }
         if (rawWidth >= EXPAND_DRAG_THRESHOLD) {
           const nextWidth = clampSidebarWidth(rawWidth, currentMax);
           collapsedRef.current = false;
@@ -337,6 +388,14 @@ export function Sidebar({
           latestWidthRef.current = nextWidth;
           setSidebarWidth(nextWidth);
         }
+        return;
+      }
+
+      if (rawWidth < HIDE_DRAG_THRESHOLD) {
+        hiddenRef.current = true;
+        collapsedRef.current = true;
+        onHiddenChange?.(true);
+        setCollapsed(true);
         return;
       }
 
@@ -353,7 +412,7 @@ export function Sidebar({
 
     const stopResizing = () => {
       setIsResizing(false);
-      if (!collapsedRef.current) {
+      if (!collapsedRef.current && !hiddenRef.current) {
         persistWidth(latestWidthRef.current);
       }
     };
@@ -369,7 +428,7 @@ export function Sidebar({
       window.removeEventListener('pointerup', stopResizing);
       window.removeEventListener('pointercancel', stopResizing);
     };
-  }, [isResizing, persistWidth]);
+  }, [isResizing, persistWidth, onHiddenChange]);
 
   const handleResizePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!isDesktop || e.button !== 0) return;
@@ -397,7 +456,12 @@ export function Sidebar({
 
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      if (collapsed) return;
+      if (hiddenRef.current) return;
+      if (collapsed) {
+        hiddenRef.current = true;
+        onHiddenChange?.(true);
+        return;
+      }
       if (sidebarWidth - step < MIN_SIDEBAR_WIDTH) {
         setCollapsed(true);
       } else {
@@ -407,7 +471,11 @@ export function Sidebar({
       }
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      if (collapsed) {
+      if (hiddenRef.current) {
+        hiddenRef.current = false;
+        onHiddenChange?.(false);
+        setCollapsed(true);
+      } else if (collapsed) {
         setCollapsed(false);
         const nextWidth = clampSidebarWidth(sidebarWidth, currentMax);
         setSidebarWidth(nextWidth);
@@ -419,9 +487,13 @@ export function Sidebar({
       }
     } else if (e.key === 'Home') {
       e.preventDefault();
+      hiddenRef.current = true;
+      onHiddenChange?.(true);
       setCollapsed(true);
     } else if (e.key === 'End') {
       e.preventDefault();
+      hiddenRef.current = false;
+      onHiddenChange?.(false);
       setCollapsed(false);
       setSidebarWidth(currentMax);
       persistWidth(currentMax);
@@ -442,7 +514,7 @@ export function Sidebar({
   return (
     <div
       ref={wrapperRef}
-      aria-hidden={isMobile && !mobileOpen ? true : undefined}
+      aria-hidden={(isMobile && !mobileOpen) || undefined}
       className={
         isMobile
           ? `fixed inset-0 z-50 w-full h-full transition-[transform,visibility] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
@@ -455,18 +527,27 @@ export function Sidebar({
     >
       <aside
         aria-label={HEADER_CONTENT.primaryNavAriaLabel}
+        aria-hidden={isEffectivelyHidden || undefined}
         style={
           isDesktop
-            ? { width: `${effectiveCollapsed ? COLLAPSED_DESKTOP_WIDTH : effectiveDesktopWidth}px` }
+            ? {
+                width: `${
+                  isEffectivelyHidden
+                    ? 0
+                    : effectiveCollapsed
+                      ? COLLAPSED_DESKTOP_WIDTH
+                      : effectiveDesktopWidth
+                }px`,
+              }
             : undefined
         }
         className={`h-full bg-surface-container overflow-hidden ${
           isMobile
             ? 'w-full'
-            : `border-r border-outline-variant ${
+            : `${isEffectivelyHidden ? 'border-r-0 pointer-events-none invisible' : 'border-r border-outline-variant'} ${
                 isResizing
                   ? 'transition-none will-change-[width]'
-                  : `transition-[width] ${EASE_CLASS} will-change-[width]`
+                  : `transition-[width,visibility] ${EASE_CLASS} will-change-[width]`
               } ${effectiveCollapsed ? 'w-[60px]' : 'w-[264px] sm:w-[284px]'}`
         }`}
       >
@@ -751,15 +832,23 @@ export function Sidebar({
         role="separator"
         aria-orientation="vertical"
         aria-label="Resize sidebar"
-        aria-valuemin={MIN_SIDEBAR_WIDTH}
+        aria-valuemin={0}
         aria-valuemax={maxSidebarWidth}
-        aria-valuenow={collapsed ? COLLAPSED_DESKTOP_WIDTH : effectiveDesktopWidth}
-        tabIndex={0}
+        aria-valuenow={
+          isEffectivelyHidden ? 0 : collapsed ? COLLAPSED_DESKTOP_WIDTH : effectiveDesktopWidth
+        }
+        tabIndex={isEffectivelyHidden ? -1 : 0}
         onPointerDown={handleResizePointerDown}
         onDoubleClick={handleResizeDoubleClick}
         onKeyDown={handleResizeKeyDown}
         {...resizeTooltip.getTriggerProps()}
-        className="mjc-resize-handle hidden lg:flex items-center justify-center absolute top-0 -right-[5px] h-full w-[10px] select-none touch-none group z-50 focus-visible:outline-none"
+        className={`mjc-resize-handle hidden lg:flex items-center absolute select-none touch-none group z-50 focus-visible:outline-none ${
+          isEffectivelyHidden
+            ? isResizing
+              ? 'top-0 left-0 h-full w-[8px] justify-start'
+              : 'top-[58px] left-0 h-[calc(100%-58px)] w-[8px] justify-start'
+            : 'top-0 -right-[5px] h-full w-[10px] justify-center'
+        }`}
       >
         <span
           aria-hidden="true"

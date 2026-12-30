@@ -65,6 +65,8 @@ export default function App() {
   const [activePage, setActivePage] = useState<NavSectionKey>(() => resolveHash().page);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarHidden, setSidebarHidden] = useState(false);
+  const [expandSidebarSignal, setExpandSidebarSignal] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
 
   const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {
@@ -160,6 +162,11 @@ export default function App() {
     };
   }, [mobileMenuOpen]);
 
+  const handleShowDesktopSidebar = useCallback(() => {
+    setSidebarHidden(false);
+    setExpandSidebarSignal((prev) => prev + 1);
+  }, []);
+
   const handleBackToTop = useCallback(() => {
     const reduceMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,7 +192,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-full flex flex-row overflow-hidden bg-surface text-on-surface font-body">
+    <div className="fixed inset-0 flex flex-row overflow-hidden bg-surface text-on-surface font-body">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-[10px] focus:bg-accent focus:text-on-accent focus:font-body focus:text-label-lg focus:outline-none focus:ring-2 focus:ring-primary"
@@ -201,6 +208,9 @@ export default function App() {
         braces={braces}
         mobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
+        hidden={sidebarHidden}
+        onHiddenChange={setSidebarHidden}
+        expandSignal={expandSidebarSignal}
       />
 
       <div className="flex-1 min-w-0 md:min-w-[calc(100vw-60px)] lg:min-w-0 h-full min-h-0 flex flex-col overflow-hidden">
@@ -210,6 +220,8 @@ export default function App() {
           onConnectClick={() => navigateTo('contact')}
           mobileMenuOpen={mobileMenuOpen}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          showDesktopSidebarToggle={sidebarHidden}
+          onShowDesktopSidebar={handleShowDesktopSidebar}
         />
 
         <main

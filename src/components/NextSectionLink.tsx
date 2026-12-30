@@ -11,9 +11,9 @@ export function NextSectionLink({ currentPage, onNavClick }: NextSectionLinkProp
   return (
     <nav
       aria-label={KEEP_EXPLORING_CONTENT.ariaLabel}
-      className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-8 sm:pb-10 lg:pb-12 mt-auto shrink-0"
+      className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-6 sm:pb-7 lg:pb-8 mt-auto shrink-0"
     >
-      <div className="pt-5 border-t border-outline-variant/80 flex flex-col items-start gap-2.5">
+      <div className="pt-4 border-t border-outline-variant/80 flex flex-col items-start gap-2.5">
         <span className="font-body text-body-sm font-medium text-on-surface-muted">
           {KEEP_EXPLORING_CONTENT.heading}
         </span>

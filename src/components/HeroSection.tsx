@@ -8,10 +8,10 @@ export function HeroSection({ onNavClick }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="scroll-mt-0 flex-1 py-6 sm:py-8 lg:py-10 flex items-center"
+      className="scroll-mt-0 flex-1 py-5 sm:py-6 lg:py-8 flex items-center"
     >
       <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="max-w-4xl flex flex-col gap-5 sm:gap-6">
+        <div className="max-w-4xl flex flex-col gap-4 sm:gap-5">
           <div className="flex flex-col gap-2 sm:gap-2.5">
             <p className="font-mono text-mono-md text-secondary">{HERO_CONTENT.greeting}</p>
             <h1 className="font-display text-[44px] leading-[1.08] sm:text-display-lg tracking-tight text-primary">
@@ -67,7 +67,7 @@ export function HeroSection({ onNavClick }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-3 pt-6 mt-6 border-t border-outline-variant/80">
+        <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-3 pt-5 mt-5 border-t border-outline-variant/80">
           <a
             href={HERO_CONTENT.primaryCtaHref}
             onClick={(e) => {

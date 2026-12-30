@@ -29,6 +29,8 @@ interface PageHeaderProps {
   onConnectClick: () => void;
   mobileMenuOpen?: boolean;
   onOpenMobileMenu?: () => void;
+  showDesktopSidebarToggle?: boolean;
+  onShowDesktopSidebar?: () => void;
 }
 
 export function PageHeader({
@@ -37,6 +39,8 @@ export function PageHeader({
   onConnectClick,
   mobileMenuOpen = false,
   onOpenMobileMenu,
+  showDesktopSidebarToggle = false,
+  onShowDesktopSidebar,
 }: PageHeaderProps) {
   const currentNav = NAV_ITEMS.find((item) => item.id === activePage);
   const pageTitle = currentNav?.label ?? 'Home';
@@ -51,22 +55,30 @@ export function PageHeader({
     label: HEADER_CONTENT.ctaLabel,
   });
 
+  const handleToggleClick = () => {
+    menuTooltip.hide();
+    if (showDesktopSidebarToggle && typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+      onShowDesktopSidebar?.();
+    } else {
+      onOpenMobileMenu?.();
+    }
+  };
+
   return (
     <header
       className={`relative z-30 h-[58px] pt-3 pb-1.5 shrink-0 flex items-center justify-between gap-3 px-4 sm:px-page-margin ${bgClass}`}
     >
       <div className="min-w-0 flex items-center gap-2">
-        {onOpenMobileMenu && (
+        {(onOpenMobileMenu || showDesktopSidebarToggle) && (
           <button
             type="button"
-            onClick={() => {
-              menuTooltip.hide();
-              onOpenMobileMenu();
-            }}
+            onClick={handleToggleClick}
             aria-label={SIDEBAR_CONTENT.expandLabel}
-            aria-expanded={mobileMenuOpen}
+            aria-expanded={showDesktopSidebarToggle ? false : mobileMenuOpen}
             {...menuTooltip.getTriggerProps()}
-            className="md:hidden -ml-1.5 w-9 h-9 inline-flex items-center justify-center rounded-[8px] shrink-0 text-on-surface-muted hover:text-primary hover:bg-primary/[0.06] dark:hover:bg-white/[0.07] [-webkit-tap-highlight-color:transparent] transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent"
+            className={`${
+              showDesktopSidebarToggle ? 'inline-flex md:hidden lg:inline-flex' : 'md:hidden inline-flex'
+            } -ml-1.5 w-9 h-9 items-center justify-center rounded-[8px] shrink-0 text-on-surface-muted hover:text-primary hover:bg-primary/[0.06] dark:hover:bg-white/[0.07] [-webkit-tap-highlight-color:transparent] transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent`}
           >
             <MobileSidebarIcon />
           </button>
