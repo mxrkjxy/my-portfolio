@@ -418,19 +418,64 @@ body,
   box-shadow: inset -3.3px -1.7px 0px 0px #c4a1ff, 0 0 0 2.5px var(--mjc-surface-container);
 }
 
-@keyframes page-enter {
+@keyframes kiro-stream-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-.page-enter {
-  animation: page-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+.page-enter > section > div > * {
+  animation: kiro-stream-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-enter > section > div > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.page-enter > section > div > *:nth-child(2) {
+  animation-delay: 65ms;
+}
+.page-enter > section > div > *:nth-child(3) {
+  animation-delay: 130ms;
+}
+.page-enter > section > div > *:nth-child(4) {
+  animation-delay: 195ms;
+}
+.page-enter > section > div > *:nth-child(5) {
+  animation-delay: 260ms;
+}
+.page-enter > section > div > *:nth-child(n + 6) {
+  animation-delay: 320ms;
+}
+
+/* Stream inner hero lines like generated prompt output */
+.page-enter > section#home > div > div:first-child {
+  animation: none;
+}
+.page-enter > section#home > div > div:first-child > * {
+  animation: kiro-stream-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-enter > section#home > div > div:first-child > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.page-enter > section#home > div > div:first-child > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+.page-enter > section#home > div > div:first-child > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+.page-enter > section#home > div > div:first-child > *:nth-child(4) {
+  animation-delay: 165ms;
+}
+.page-enter > section#home > div > div:first-child > *:nth-child(5) {
+  animation-delay: 220ms;
+}
+.page-enter > section#home > div > div:last-child {
+  animation-delay: 280ms;
 }
 
 @keyframes app-tooltip-enter-right {
@@ -493,14 +538,82 @@ body,
   animation: app-tooltip-enter-bottom 130ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes kiro-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+@keyframes kiro-sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes keep-exploring-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kiro-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--mjc-on-surface-muted) 0%,
+    var(--mjc-on-surface-muted) 35%,
+    var(--mjc-accent-text) 50%,
+    var(--mjc-on-surface-muted) 65%,
+    var(--mjc-on-surface-muted) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kiro-shimmer 1.6s linear infinite;
+}
+
+.kiro-sparkle {
+  animation: kiro-sparkle-pulse 1.3s ease-in-out infinite;
+}
+
+.keep-exploring-reveal {
+  opacity: 0;
+  animation: keep-exploring-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-cursor,
   .page-enter,
   .app-tooltip,
+  .kiro-shimmer-text,
+  .kiro-sparkle,
+  .keep-exploring-reveal,
   .nav-link.is-squeezing .nav-brace:first-child,
   .nav-link.is-squeezing .nav-brace:last-child,
   .nav-link.is-squeezing .nav-link-label {
     animation: none;
+  }
+
+  .keep-exploring-reveal,
+  .page-enter > section > div > *,
+  .page-enter > section#home > div > div:first-child > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
   .mjc-theme-slider,

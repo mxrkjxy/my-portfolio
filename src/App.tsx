@@ -276,7 +276,11 @@ export default function App() {
         >
           <div key={activePage} className="page-enter flex-1 flex flex-col">
             {renderPage()}
-            <NextSectionLink currentPage={activePage} onNavClick={navigateTo} />
+            <NextSectionLink
+              currentPage={activePage}
+              onNavClick={navigateTo}
+              scrollRootRef={mainRef}
+            />
           </div>
         </main>
       </div>
