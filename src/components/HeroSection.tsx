@@ -67,7 +67,7 @@ export function HeroSection({ onNavClick }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-3 pt-5 mt-5 border-t border-outline-variant/80">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-5 mt-5 border-t border-outline-variant/80">
           <a
             href={HERO_CONTENT.primaryCtaHref}
             onClick={(e) => {

@@ -18,7 +18,7 @@ export function NextSectionLink({ currentPage, onNavClick }: NextSectionLinkProp
           {KEEP_EXPLORING_CONTENT.heading}
         </span>
 
-        <ul className="flex flex-col items-start gap-0.5 w-full">
+        <ul className="flex flex-col items-start gap-1.5 w-full">
           {otherPages.map((item) => (
             <li key={item.id}>
               <a
@@ -42,7 +42,9 @@ export function NextSectionLink({ currentPage, onNavClick }: NextSectionLinkProp
                   <path d="M5 4v6a4 4 0 0 0 4 4h10" />
                   <path d="M15 10l4 4-4 4" />
                 </svg>
-                <span>{KEEP_EXPLORING_CONTENT.prompts[item.id]}</span>
+                <span className="border-b border-dotted border-outline/55 dark:border-white/[0.16] pb-[1px] transition-colors duration-state-change ease-state-change motion-reduce:transition-none group-hover:border-accent-text/75">
+                  {KEEP_EXPLORING_CONTENT.prompts[item.id]}
+                </span>
               </a>
             </li>
           ))}
