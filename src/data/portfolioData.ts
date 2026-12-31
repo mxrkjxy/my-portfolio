@@ -100,7 +100,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', href: '#home', label: 'Home', icon: 'home' },
   { id: 'profile', href: '#profile', label: 'Profile', icon: 'person' },
   { id: 'experience', href: '#experience', label: 'Experience', icon: 'work' },
-  { id: 'what-i-do', href: '#what-i-do', label: 'What I Do', icon: 'code' },
+  { id: 'what-i-do', href: '#what-i-do', label: 'Services', icon: 'code' },
   { id: 'tools', href: '#tools', label: 'Tech Stack', icon: 'stack' },
   { id: 'contact', href: '#contact', label: 'Contact', icon: 'mail' },
 ];
@@ -115,9 +115,9 @@ export const KEEP_EXPLORING_CONTENT: {
   prompts: {
     home: `Give me a quick overview of ${SITE_META.firstName}`,
     profile: `Tell me more about ${SITE_META.firstName}'s background`,
-    experience: 'Walk me through his work experience',
-    'what-i-do': 'What kind of engineering work does he do?',
-    tools: 'What technologies and tools does he use?',
+    experience: `Walk me through ${SITE_META.firstName}'s work experience`,
+    'what-i-do': `What kind of engineering work does ${SITE_META.firstName} do?`,
+    tools: `What technologies and tools does ${SITE_META.firstName} use?`,
     contact: `How can I get in touch with ${SITE_META.firstName}?`,
   },
 };
@@ -190,53 +190,66 @@ export const CORE_VALUES: CoreValue[] = [
     icon: 'fact_check',
     title: 'Quality & Maintainability',
     description:
-      'I write clean, tested, readable code that reduces regressions and makes future changes safer for the team.',
+      'He writes clean, tested, readable code that reduces regressions and makes future changes safer for the team.',
   },
   {
     icon: 'architecture',
     title: 'Structured Problem-Solving',
     description:
-      'I break complex UI and production issues into clear steps—from root-cause analysis to resilient fixes.',
+      'He breaks complex UI and production issues into clear steps—from root-cause analysis to resilient fixes.',
   },
   {
     icon: 'forum',
     title: 'Clear Communication',
     description:
-      'I keep requirements, trade-offs, and progress transparent across engineering, QA, UX, and product teams.',
+      'He keeps requirements, trade-offs, and progress transparent across engineering, QA, UX, and product teams.',
   },
   {
     icon: 'sync_alt',
     title: 'Adaptability',
     description:
-      'I ramp up quickly on legacy codebases, evolving frameworks, and modern AI-assisted development workflows.',
+      'He ramps up quickly on legacy codebases, evolving frameworks, and modern AI-assisted development workflows.',
   },
   {
     icon: 'trending_up',
     title: 'Continuous Growth',
     description:
-      'I actively deepen my technical skills—progressing from front-end architecture toward full-stack systems.',
+      'He actively deepens his technical skills—progressing from front-end architecture toward full-stack systems.',
   },
 ];
 
 export const PROFILE_CONTENT = {
   kicker: '// Profile',
   heading: 'Engineering craft with production discipline',
+  prompts: {
+    background: KEEP_EXPLORING_CONTENT.prompts.profile,
+    values: 'What engineering values guide how he works?',
+  },
   paragraphs: [
-    "As a software engineer with 5+ years of experience in front-end web development, I've focused on building and maintaining enterprise e-commerce platforms—partnering closely with UX, QA, back-end engineers, and business analysts to deliver reliable, user-friendly applications.",
-    "My core work centers on React, Redux, TypeScript, and modern CSS, including modernizing legacy Backbone.js and Marionette.js modules into reusable, maintainable component architectures.",
-    "Alongside front-end delivery, I troubleshoot CI/CD pipelines, ship production hotfixes, mentor peers through code reviews and knowledge transfers, and contribute to Generative AI (GenAI) features across the AI Development Life Cycle (AIDLC).",
-    "I'm currently expanding into full-stack development with Node.js, Java, Spring Boot, and Next.js so I can contribute effectively across both client interfaces and back-end services.",
+    `${SITE_META.firstName} is a software engineer with 5+ years of experience in front-end web development, focused on building and maintaining enterprise e-commerce platforms—partnering closely with UX, QA, back-end engineers, and business analysts to deliver reliable, user-friendly applications.`,
+    'His core work centers on React, Redux, TypeScript, and modern CSS, including modernizing legacy Backbone.js and Marionette.js modules into reusable, maintainable component architectures.',
+    'Alongside front-end delivery, he troubleshoots CI/CD pipelines, ships production hotfixes, mentors peers through code reviews and knowledge transfers, and contributes to Generative AI (GenAI) features across the AI Development Life Cycle (AIDLC).',
+    "He's currently expanding into full-stack development with Node.js, Java, Spring Boot, and Next.js so he can contribute effectively across both client interfaces and back-end services.",
   ],
   closingNote:
-    "I value thoughtful engineering, dependable execution, and long-term collaboration—leaving every codebase clearer and more resilient than I found it.",
+    'He values thoughtful engineering, dependable execution, and long-term collaboration—leaving every codebase clearer and more resilient than he found it.',
   valuesKicker: '// Engineering Values',
-  valuesHeading: 'How I work',
+  valuesHeading: 'How he works',
+  valuesIntro: 'His work is guided by a few core engineering values:',
   values: CORE_VALUES,
 };
 
 export const EXPERIENCE_CONTENT = {
   kicker: '// Experience & Education',
   heading: 'Where I’ve built my foundation',
+  prompts: {
+    work: KEEP_EXPLORING_CONTENT.prompts.experience,
+    education: 'What about his educational background?',
+  },
+  intros: {
+    work: `${SITE_META.firstName} has built his engineering career at Infor PSSC, Inc., progressing from associate to software engineer:`,
+    education: 'He earned his engineering degree in Manila, with scholarship recognition:',
+  },
   recognitionLabel: 'Recognition',
   awardLabel: 'Award',
   showMoreLabel: 'Show more',
@@ -340,8 +353,17 @@ export const DELIVERY_CAPABILITIES: ServiceCard[] = [
 ];
 
 export const WHAT_I_DO_CONTENT = {
-  kicker: '// What I Do',
+  kicker: '// Services',
   heading: 'Core software engineering focus areas',
+  prompts: {
+    overview: KEEP_EXPLORING_CONTENT.prompts['what-i-do'],
+    delivery: 'How does he handle testing, releases, and team collaboration?',
+  },
+  intros: {
+    frontend: `With 5+ years of experience, ${SITE_META.firstName} focuses on building scalable web interfaces and modernizing legacy front-end systems:`,
+    delivery:
+      'Across both the SDLC and AIDLC, he emphasizes release stability, quality engineering, and AI-assisted delivery:',
+  },
   tracks: [
     {
       id: 'track-frontend-dev',
@@ -462,14 +484,19 @@ export const STACK_GROUPS: ToolGroup[] = [
 
 export const TOOLS_CONTENT = {
   kicker: '// Technical Stack',
-  heading: 'Technologies & tools I work with',
+  heading: 'Technologies & tools he works with',
+  prompts: {
+    stack: KEEP_EXPLORING_CONTENT.prompts.tools,
+    learning: 'What is he currently learning and expanding into?',
+  },
+  stackIntro: `With 5+ years of web development experience, ${SITE_META.firstName} works across modern front-end frameworks, styling systems, testing and CI/CD tooling, and AI-assisted workflows:`,
   stackHeading: 'Software engineering stack',
   stackExperienceLabel: '5+ yrs web development',
   stackGroups: STACK_GROUPS,
   learningHeading: 'Currently learning & expanding into',
   learningItems: CURRENTLY_LEARNING,
   learningNote:
-    'Deepening back-end and modern full-stack engineering skills alongside my front-end software engineering role.',
+    'Alongside his front-end software engineering role, he is deepening his back-end and modern full-stack skills—bolded items mark his current primary focus:',
 };
 
 export const CONTACT_INFO = {

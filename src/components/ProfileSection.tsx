@@ -1,70 +1,74 @@
 import { PROFILE_CONTENT } from '../data/portfolioData';
+import { AssistantSparkleMarker, UserPromptBubble } from './KiroChatPrimitives';
 
 export function ProfileSection() {
   return (
     <section
       id="profile"
-      className="scroll-mt-0 pt-section-sm pb-8 lg:pt-section-lg lg:pb-10 bg-surface-container-low"
+      className="scroll-mt-0 pt-section-sm pb-8 lg:pt-12 lg:pb-10 bg-surface-container-low"
     >
-      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        {/* Story Left: Editorial Narrative */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm">
-            <span className="font-mono text-mono-sm uppercase text-secondary">
-              {PROFILE_CONTENT.kicker}
-            </span>
-            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
-              {PROFILE_CONTENT.heading}
-            </h1>
-          </div>
+      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col gap-6 sm:gap-8">
+        {/* Turn 1: User prompt asking about Mark's background */}
+        <UserPromptBubble text={PROFILE_CONTENT.prompts.background} />
 
-          <div className="flex flex-col gap-gutter-md max-w-prose">
-            {PROFILE_CONTENT.paragraphs.map((paragraph, index) => (
-              <p key={index} className="font-body text-body-md text-on-surface text-pretty">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        {/* Turn 1: AI-style Markdown profile response */}
+        <article className="flex items-start gap-3 sm:gap-3.5">
+          <AssistantSparkleMarker />
+          <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
+            <h1 className="sr-only">Response: {PROFILE_CONTENT.heading}</h1>
 
-          <div className="bg-surface-container border border-outline-variant rounded-md p-gutter-lg max-w-prose">
-            <p className="font-body text-body-md text-primary text-pretty">
+            <div className="flex flex-col gap-3.5">
+              {PROFILE_CONTENT.paragraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="font-body text-body-md leading-[1.6] text-on-surface text-pretty"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <blockquote className="border-l-2 border-accent/65 pl-4 py-0.5 font-body text-body-md text-primary text-pretty">
               {PROFILE_CONTENT.closingNote}
+            </blockquote>
+          </div>
+        </article>
+
+        {/* Turn 2: Follow-up prompt asking about working values */}
+        <div className="pt-1 sm:pt-2">
+          <UserPromptBubble text={PROFILE_CONTENT.prompts.values} />
+        </div>
+
+        {/* Turn 2: AI-style Markdown list response */}
+        <article className="flex items-start gap-3 sm:gap-3.5">
+          <AssistantSparkleMarker />
+          <div className="min-w-0 flex-1 flex flex-col gap-3.5 max-w-[68ch]">
+            <h2 className="sr-only">Response: {PROFILE_CONTENT.valuesHeading}</h2>
+            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+              {PROFILE_CONTENT.valuesIntro}
             </p>
-          </div>
-        </div>
 
-        {/* Story Right: Working Values */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs pb-gutter-xs">
-            <span className="font-mono text-mono-sm uppercase text-secondary">
-              {PROFILE_CONTENT.valuesKicker}
-            </span>
-            <h2 className="font-headline text-headline-sm text-primary">
-              {PROFILE_CONTENT.valuesHeading}
-            </h2>
+            <ul className="flex flex-col gap-3">
+              {PROFILE_CONTENT.values.map((value) => (
+                <li key={value.title} className="flex items-start gap-3">
+                  <span
+                    className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent-text shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 font-body text-body-md leading-[1.6] text-pretty">
+                    <h3 className="inline font-body text-body-md font-semibold text-primary">
+                      {value.title}
+                    </h3>
+                    <span className="text-on-surface-muted"> — </span>
+                    <span className="text-on-surface/90 dark:text-on-surface-muted">
+                      {value.description}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="flex flex-col gap-gutter-md">
-            {PROFILE_CONTENT.values.map((value) => (
-              <div
-                key={value.title}
-                className="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md"
-              >
-                <div className="w-10 h-10 rounded bg-accent-soft text-on-accent-soft flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                    {value.icon}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-gutter-xs">
-                  <h3 className="font-title text-title-md text-primary">{value.title}</h3>
-                  <p className="font-body text-body-md text-on-surface-muted">
-                    {value.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   );

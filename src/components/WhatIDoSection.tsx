@@ -1,74 +1,79 @@
 import { WHAT_I_DO_CONTENT, type ServiceCard } from '../data/portfolioData';
+import { AssistantSparkleMarker, UserPromptBubble } from './KiroChatPrimitives';
 
-function ServiceCardItem({ service }: { service: ServiceCard }) {
+function CapabilityGroup({ service }: { service: ServiceCard }) {
   return (
-    <article className="h-full bg-surface-card text-on-surface-card border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-      <header className="flex items-start gap-gutter-md">
-        <div className="w-11 h-11 rounded bg-accent-soft text-on-accent-soft flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-            {service.icon}
-          </span>
-        </div>
-        <div className="flex flex-col gap-gutter-xs">
-          <h3 className="font-title text-title-lg text-primary">{service.title}</h3>
-        </div>
-      </header>
-      <ul className="flex flex-col gap-gutter-sm text-on-surface font-body text-body-md">
+    <div className="flex flex-col gap-2.5">
+      <h2 className="font-title text-title-md text-primary">{service.title}</h2>
+      <ul className="flex flex-col gap-2">
         {service.items.map((item) => (
-          <li key={item} className="flex items-start gap-gutter-sm">
+          <li key={item} className="flex items-start gap-3">
             <span
-              className="material-symbols-outlined text-title-md text-secondary shrink-0 mt-0.5"
+              className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent-text shrink-0"
               aria-hidden="true"
-            >
-              check_small
+            />
+            <span className="font-body text-body-md leading-[1.6] text-on-surface/90 dark:text-on-surface-muted text-pretty">
+              {item}
             </span>
-            <span>{item}</span>
           </li>
         ))}
       </ul>
-    </article>
+    </div>
   );
 }
 
 export function WhatIDoSection() {
+  const [frontendTrack, deliveryTrack] = WHAT_I_DO_CONTENT.tracks;
+
   return (
     <section
       id="what-i-do"
-      className="scroll-mt-0 pt-section-sm pb-8 lg:pt-section-lg lg:pb-10 bg-surface-container-low"
+      className="scroll-mt-0 pt-section-sm pb-8 lg:pt-12 lg:pb-10 bg-surface-container-low"
     >
-      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col gap-gutter-xl">
-        <div className="flex flex-col gap-gutter-sm max-w-2xl">
-          <span className="font-mono text-mono-sm uppercase text-secondary">
-            {WHAT_I_DO_CONTENT.kicker}
-          </span>
-          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
-            {WHAT_I_DO_CONTENT.heading}
-          </h1>
+      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col gap-6 sm:gap-8">
+        {/* Turn 1: User prompt asking about Mark's engineering work */}
+        <div id={frontendTrack.id} className="scroll-mt-20">
+          <UserPromptBubble text={WHAT_I_DO_CONTENT.prompts.overview} />
         </div>
 
-        {WHAT_I_DO_CONTENT.tracks.map((track) => (
-          <div
-            key={track.id}
-            id={track.id}
-            className="scroll-mt-20 flex flex-col gap-gutter-lg"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm uppercase text-secondary">
-                  {track.kicker}
-                </span>
-                <h2 className="font-headline text-headline-sm text-primary">{track.title}</h2>
-              </div>
-              <span className="font-mono text-mono-sm text-on-surface-muted">{track.meta}</span>
-            </div>
+        {/* Turn 1: AI-style Markdown response for front-end & modernization */}
+        <article className="flex items-start gap-3 sm:gap-3.5">
+          <AssistantSparkleMarker />
+          <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
+            <h1 className="sr-only">Response: {WHAT_I_DO_CONTENT.heading}</h1>
+            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+              {WHAT_I_DO_CONTENT.intros.frontend}
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-              {track.services.map((service) => (
-                <ServiceCardItem key={service.title} service={service} />
+            <div className="flex flex-col gap-5">
+              {frontendTrack.services.map((service) => (
+                <CapabilityGroup key={service.title} service={service} />
               ))}
             </div>
           </div>
-        ))}
+        </article>
+
+        {/* Turn 2: Follow-up prompt asking about testing, releases, and collaboration */}
+        <div id={deliveryTrack.id} className="scroll-mt-20 pt-1 sm:pt-2">
+          <UserPromptBubble text={WHAT_I_DO_CONTENT.prompts.delivery} />
+        </div>
+
+        {/* Turn 2: AI-style Markdown response for delivery, stability, & AI workflows */}
+        <article className="flex items-start gap-3 sm:gap-3.5">
+          <AssistantSparkleMarker />
+          <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
+            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+              <span className="sr-only">Response: </span>
+              {WHAT_I_DO_CONTENT.intros.delivery}
+            </p>
+
+            <div className="flex flex-col gap-5">
+              {deliveryTrack.services.map((service) => (
+                <CapabilityGroup key={service.title} service={service} />
+              ))}
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

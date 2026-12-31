@@ -35,9 +35,9 @@ const SUB_ANCHOR_TO_PAGE: Record<string, NavSectionKey> = {
 const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
   home: 'bg-surface',
   profile: 'bg-surface-container-low',
-  experience: 'bg-surface',
+  experience: 'bg-surface-container-low',
   'what-i-do': 'bg-surface-container-low',
-  tools: 'bg-surface-container',
+  tools: 'bg-surface-container-low',
   contact: 'bg-surface',
 };
 
@@ -45,17 +45,17 @@ const PAGE_THEME_COLOR: Record<ThemeMode, Record<NavSectionKey, string>> = {
   light: {
     home: '#FAF8FC',
     profile: '#FFFFFF',
-    experience: '#FAF8FC',
+    experience: '#FFFFFF',
     'what-i-do': '#FFFFFF',
-    tools: '#F2EFF7',
+    tools: '#FFFFFF',
     contact: '#FAF8FC',
   },
   dark: {
     home: '#17151B',
     profile: '#1C1922',
-    experience: '#17151B',
+    experience: '#1C1922',
     'what-i-do': '#1C1922',
-    tools: '#211D25',
+    tools: '#1C1922',
     contact: '#17151B',
   },
 };
