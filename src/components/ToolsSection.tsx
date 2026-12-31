@@ -94,9 +94,9 @@ export function ToolsSection() {
           <span className="font-mono text-mono-sm uppercase text-secondary">
             {TOOLS_CONTENT.kicker}
           </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
             {TOOLS_CONTENT.heading}
-          </h2>
+          </h1>
         </div>
 
         {/* 1. Software Engineering Stack (Full-width, all groups visible) */}
@@ -109,9 +109,9 @@ export function ToolsSection() {
               >
                 stack
               </span>
-              <h3 className="font-title text-title-md text-primary">
+              <h2 className="font-title text-title-md text-primary">
                 {TOOLS_CONTENT.stackHeading}
-              </h3>
+              </h2>
             </div>
             <span className="font-mono text-mono-sm text-secondary hidden sm:inline">
               {TOOLS_CONTENT.stackExperienceLabel}
@@ -130,7 +130,7 @@ export function ToolsSection() {
                       : ''
                   }`}
                 >
-                  <h4 className="font-mono text-mono-sm uppercase text-secondary">{group.label}</h4>
+                  <h3 className="font-mono text-mono-sm uppercase text-secondary">{group.label}</h3>
                   <div className="flex flex-wrap gap-gutter-sm">
                     {group.items.map((item) => {
                       const key = `stack:${group.label}:${item}`;
@@ -160,9 +160,9 @@ export function ToolsSection() {
             >
               school
             </span>
-            <h3 className="font-title text-title-md text-primary">
+            <h2 className="font-title text-title-md text-primary">
               {TOOLS_CONTENT.learningHeading}
-            </h3>
+            </h2>
           </div>
 
           <div className="flex flex-wrap gap-gutter-sm">

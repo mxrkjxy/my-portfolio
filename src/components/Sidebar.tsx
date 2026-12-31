@@ -28,6 +28,7 @@ interface SidebarProps {
   onToggleTheme: (origin?: ThemeToggleOrigin) => void;
   braces: { open: string; close: string; opacity: number };
   mobileOpen?: boolean;
+  onMobileOpen?: () => void;
   onMobileClose?: () => void;
   hidden?: boolean;
   onHiddenChange?: (hidden: boolean) => void;
@@ -205,6 +206,7 @@ export function Sidebar({
   onToggleTheme,
   braces,
   mobileOpen = false,
+  onMobileOpen,
   onMobileClose,
   hidden = false,
   onHiddenChange,
@@ -237,6 +239,9 @@ export function Sidebar({
   const latestWidthRef = useRef(sidebarWidth);
   const collapsedRef = useRef(collapsed);
   const hiddenRef = useRef(hidden);
+  const mobileOpenRef = useRef(mobileOpen);
+  const onMobileOpenRef = useRef(onMobileOpen);
+  const onMobileCloseRef = useRef(onMobileClose);
   const prevExpandSignalRef = useRef(expandSignal);
 
   const isEffectivelyHidden = isDesktop && hidden;
@@ -286,6 +291,154 @@ export function Sidebar({
   useEffect(() => {
     hiddenRef.current = hidden;
   }, [hidden]);
+
+  useEffect(() => {
+    mobileOpenRef.current = mobileOpen;
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    onMobileOpenRef.current = onMobileOpen;
+    onMobileCloseRef.current = onMobileClose;
+  }, [onMobileOpen, onMobileClose]);
+
+  // Mobile touch swipe-to-open (swipe right) and swipe-to-close (swipe left) with real-time tracking
+  useEffect(() => {
+    if (!isMobile || typeof window === 'undefined') return;
+
+    const SWIPE_LOCK_DISTANCE = 10;
+    const VELOCITY_THRESHOLD = 0.35; // px/ms
+
+    let gesture: {
+      startX: number;
+      startY: number;
+      lastX: number;
+      lastTime: number;
+      prevX: number;
+      prevTime: number;
+      width: number;
+      opening: boolean;
+      locked: 'none' | 'swipe' | 'scroll';
+    } | null = null;
+
+    const clearInlineStyles = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      el.style.transition = '';
+      el.style.visibility = '';
+      el.style.transform = '';
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        gesture = null;
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest('input, textarea, select, [role="switch"]')) {
+        gesture = null;
+        return;
+      }
+      const touch = e.touches[0];
+      const now = performance.now();
+      gesture = {
+        startX: touch.clientX,
+        startY: touch.clientY,
+        lastX: touch.clientX,
+        lastTime: now,
+        prevX: touch.clientX,
+        prevTime: now,
+        width: wrapperRef.current?.offsetWidth || window.innerWidth,
+        opening: !mobileOpenRef.current,
+        locked: 'none',
+      };
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!gesture || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - gesture.startX;
+      const dy = touch.clientY - gesture.startY;
+
+      if (gesture.locked === 'none') {
+        if (Math.abs(dx) < SWIPE_LOCK_DISTANCE && Math.abs(dy) < SWIPE_LOCK_DISTANCE) {
+          return;
+        }
+        if (Math.abs(dy) >= Math.abs(dx) * 1.15) {
+          gesture.locked = 'scroll';
+          return;
+        }
+        if ((gesture.opening && dx > 0) || (!gesture.opening && dx < 0)) {
+          gesture.locked = 'swipe';
+          hideTooltip();
+        } else {
+          gesture.locked = 'scroll';
+          return;
+        }
+      }
+
+      if (gesture.locked !== 'swipe') return;
+
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+
+      const now = performance.now();
+      gesture.prevX = gesture.lastX;
+      gesture.prevTime = gesture.lastTime;
+      gesture.lastX = touch.clientX;
+      gesture.lastTime = now;
+
+      const el = wrapperRef.current;
+      if (!el) return;
+
+      const rawOffset = gesture.opening ? dx - gesture.width : dx;
+      const clampedOffset = Math.max(-gesture.width, Math.min(0, rawOffset));
+      el.style.transition = 'none';
+      el.style.visibility = 'visible';
+      el.style.transform = `translate3d(${clampedOffset}px, 0, 0)`;
+    };
+
+    const finishGesture = (cancelled: boolean) => {
+      const current = gesture;
+      gesture = null;
+      if (!current || current.locked !== 'swipe') return;
+
+      const dx = current.lastX - current.startX;
+      const dt = Math.max(1, current.lastTime - current.prevTime);
+      const vx = (current.lastX - current.prevX) / dt;
+      const distanceThreshold = Math.min(80, current.width * 0.25);
+
+      clearInlineStyles();
+
+      if (cancelled) return;
+
+      if (current.opening) {
+        if (dx > distanceThreshold || (vx > VELOCITY_THRESHOLD && dx > 28)) {
+          onMobileOpenRef.current?.();
+        }
+      } else {
+        if (dx < -distanceThreshold || (vx < -VELOCITY_THRESHOLD && dx < -28)) {
+          onMobileCloseRef.current?.();
+        }
+      }
+    };
+
+    const onTouchEnd = () => finishGesture(false);
+    const onTouchCancel = () => finishGesture(true);
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+    return () => {
+      clearInlineStyles();
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchCancel);
+    };
+  }, [isMobile, hideTooltip]);
 
   useEffect(() => {
     if (expandSignal !== prevExpandSignalRef.current) {
@@ -515,6 +668,7 @@ export function Sidebar({
     <div
       ref={wrapperRef}
       aria-hidden={(isMobile && !mobileOpen) || undefined}
+      inert={isMobile && !mobileOpen ? true : undefined}
       className={
         isMobile
           ? `fixed inset-0 z-50 w-full h-full transition-[transform,visibility] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
@@ -528,6 +682,7 @@ export function Sidebar({
       <aside
         aria-label={HEADER_CONTENT.primaryNavAriaLabel}
         aria-hidden={isEffectivelyHidden || undefined}
+        inert={isEffectivelyHidden || undefined}
         style={
           isDesktop
             ? {
@@ -676,7 +831,7 @@ export function Sidebar({
           <div className={`mt-auto flex flex-col gap-1 py-3 ${ROW_PADDING}`}>
             <span
               aria-hidden={effectiveCollapsed}
-              className={`h-5 px-2.5 mb-0.5 font-body text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-muted/75 flex items-center ${revealClass(
+              className={`h-5 px-2.5 mb-0.5 font-body text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-muted flex items-center ${revealClass(
                 effectiveCollapsed
               )}`}
             >

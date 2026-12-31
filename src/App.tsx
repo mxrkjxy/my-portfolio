@@ -15,7 +15,7 @@ import { ProfileSection } from './components/ProfileSection';
 import { Sidebar } from './components/Sidebar';
 import { ToolsSection } from './components/ToolsSection';
 import { WhatIDoSection } from './components/WhatIDoSection';
-import { SITE_META, type NavSectionKey } from './data/portfolioData';
+import { NAV_ITEMS, SITE_META, type NavSectionKey } from './data/portfolioData';
 import { setBrowserThemeColor, useTheme, type ThemeMode } from './hooks/useTheme';
 
 const VALID_PAGES = new Set<NavSectionKey>([
@@ -103,6 +103,14 @@ export default function App() {
     }, 550);
     return () => window.clearTimeout(timer);
   }, [theme, activePage, mobileMenuOpen]);
+
+  useEffect(() => {
+    const label = NAV_ITEMS.find((item) => item.id === activePage)?.label;
+    document.title =
+      activePage === 'home' || !label
+        ? `Portfolio — ${SITE_META.fullName}`
+        : `${label} — ${SITE_META.fullName}`;
+  }, [activePage]);
 
   const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {
     setActivePage(section);
@@ -242,6 +250,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         braces={braces}
         mobileOpen={mobileMenuOpen}
+        onMobileOpen={() => setMobileMenuOpen(true)}
         onMobileClose={() => setMobileMenuOpen(false)}
         hidden={sidebarHidden}
         onHiddenChange={setSidebarHidden}

@@ -73,7 +73,7 @@ function NestedRoleItem({ role, isLast }: { role: ExperienceRole; isLast: boolea
       />
       <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-sm">
         <div className="flex flex-col gap-0.5 min-w-0">
-          <h4 className="font-body text-body-md font-medium text-primary">{role.title}</h4>
+          <h3 className="font-body text-body-md font-medium text-primary">{role.title}</h3>
           <span className="font-body text-label-sm tracking-normal tabular-nums text-on-surface-muted">
             {role.period}
             <span className="mx-1.5" aria-hidden="true">
@@ -162,7 +162,7 @@ function TimelineCompanyItem({ company }: { company: ExperienceCompany }) {
       <article className="pb-gutter-lg border-b border-outline-variant/70 flex flex-col gap-gutter-md">
         <header className="flex flex-col gap-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-title text-title-md text-primary">{company.name}</h3>
+            <h2 className="font-title text-title-md text-primary">{company.name}</h2>
             {company.arrangement && (
               <span className="inline-flex items-center font-body text-label-sm tracking-normal font-medium px-2 py-0.5 rounded border border-outline-variant bg-surface-container text-on-surface-muted">
                 {company.arrangement.split(' · ').map((part, idx) => (
@@ -224,7 +224,7 @@ function TimelineEducationItem({ edu, isLast }: { edu: EducationItem; isLast: bo
       <article className={isLast ? '' : 'pb-gutter-lg border-b border-outline-variant/70'}>
         <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-xs sm:gap-gutter-sm">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <h3 className="font-title text-title-md text-primary">{edu.institution}</h3>
+            <h2 className="font-title text-title-md text-primary">{edu.institution}</h2>
             {edu.location && (
               <p className="font-body text-body-sm text-on-surface-muted">{edu.location}</p>
             )}
@@ -284,9 +284,9 @@ export function ExperienceSection() {
           <span className="font-mono text-mono-sm uppercase text-secondary">
             {EXPERIENCE_CONTENT.kicker}
           </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
             {EXPERIENCE_CONTENT.heading}
-          </h2>
+          </h1>
         </div>
 
         {/* Single continuous chronological timeline (company-grouped experience + education) */}

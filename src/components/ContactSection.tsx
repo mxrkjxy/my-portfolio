@@ -31,9 +31,9 @@ export function ContactSection() {
             <span className="font-mono text-mono-sm uppercase text-accent-text">
               {CONTACT_CONTENT.kicker}
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
               {CONTACT_CONTENT.heading}
-            </h2>
+            </h1>
           </div>
 
           <div className="flex flex-col gap-gutter-md max-w-prose">
@@ -60,9 +60,9 @@ export function ContactSection() {
 
         <div className="xl:col-span-6">
           <div className="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-            <h3 className="font-title text-title-md text-primary pb-gutter-xs border-b border-outline-variant">
+            <h2 className="font-title text-title-md text-primary pb-gutter-xs border-b border-outline-variant">
               {CONTACT_CONTENT.detailsHeading}
-            </h3>
+            </h2>
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-gutter-md">
               <div className="sm:col-span-2 xl:col-span-1 flex items-start gap-gutter-md">

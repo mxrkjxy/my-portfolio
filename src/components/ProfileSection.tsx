@@ -13,9 +13,9 @@ export function ProfileSection() {
             <span className="font-mono text-mono-sm uppercase text-secondary">
               {PROFILE_CONTENT.kicker}
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
               {PROFILE_CONTENT.heading}
-            </h2>
+            </h1>
           </div>
 
           <div className="flex flex-col gap-gutter-md max-w-prose">
@@ -39,9 +39,9 @@ export function ProfileSection() {
             <span className="font-mono text-mono-sm uppercase text-secondary">
               {PROFILE_CONTENT.valuesKicker}
             </span>
-            <h3 className="font-headline text-headline-sm text-primary">
+            <h2 className="font-headline text-headline-sm text-primary">
               {PROFILE_CONTENT.valuesHeading}
-            </h3>
+            </h2>
           </div>
 
           <div className="flex flex-col gap-gutter-md">
@@ -56,7 +56,7 @@ export function ProfileSection() {
                   </span>
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
-                  <h4 className="font-title text-title-md text-primary">{value.title}</h4>
+                  <h3 className="font-title text-title-md text-primary">{value.title}</h3>
                   <p className="font-body text-body-md text-on-surface-muted">
                     {value.description}
                   </p>

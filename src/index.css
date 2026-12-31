@@ -45,8 +45,8 @@
   --mjc-on-primary: #110f14;
   --mjc-secondary: #b5a3d4;
   --mjc-on-secondary: #110f14;
-  --mjc-accent: #8a4ff2;
-  --mjc-accent-hover: #9f6df6;
+  --mjc-accent: #7c3aed;
+  --mjc-accent-hover: #6d28d9;
   --mjc-accent-text: #c4a1ff;
   --mjc-on-accent: #ffffff;
   --mjc-accent-soft: #2c1f45;
@@ -383,7 +383,7 @@ body,
   border-radius: 50%;
   left: 0.45em;
   bottom: 0.45em;
-  box-shadow: inset -10px -2.6px 0px 10px #f2b544;
+  box-shadow: inset -10px -2.6px 0px 10px #b87400;
   background: var(--mjc-switch-bg);
   transition: transform 0.5s, box-shadow 0.5s, background-color 0.5s;
 }
@@ -408,7 +408,7 @@ body,
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #f2b544;
+  background-color: #b87400;
   box-shadow: 0 0 0 2.5px var(--mjc-surface-container);
   transition: background-color 0.3s, box-shadow 0.3s;
 }

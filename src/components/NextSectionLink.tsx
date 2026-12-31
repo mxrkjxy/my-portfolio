@@ -18,7 +18,7 @@ export function NextSectionLink({ currentPage, onNavClick }: NextSectionLinkProp
           {KEEP_EXPLORING_CONTENT.heading}
         </span>
 
-        <ul className="flex flex-col items-start gap-1.5 w-full">
+        <ul className="flex flex-col items-start gap-0.5 w-full">
           {otherPages.map((item) => (
             <li key={item.id}>
               <a
@@ -27,7 +27,7 @@ export function NextSectionLink({ currentPage, onNavClick }: NextSectionLinkProp
                   e.preventDefault();
                   onNavClick(item.id);
                 }}
-                className="group inline-flex items-start gap-2 font-body text-body-sm text-on-surface-muted [-webkit-tap-highlight-color:transparent] transition-colors duration-state-change ease-state-change motion-reduce:transition-none hover:text-primary active:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface rounded-sm"
+                className="group inline-flex items-start gap-2 min-h-[28px] py-1 font-body text-body-sm text-on-surface-muted [-webkit-tap-highlight-color:transparent] transition-colors duration-state-change ease-state-change motion-reduce:transition-none hover:text-primary active:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface rounded-sm"
               >
                 <svg
                   className="w-[15px] h-[15px] mt-[2.5px] shrink-0 text-on-surface-muted transition-[color,transform] duration-state-change ease-state-change motion-reduce:transition-none group-hover:text-accent-text group-hover:translate-x-0.5 motion-reduce:transform-none"

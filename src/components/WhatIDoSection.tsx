@@ -10,7 +10,7 @@ function ServiceCardItem({ service }: { service: ServiceCard }) {
           </span>
         </div>
         <div className="flex flex-col gap-gutter-xs">
-          <h4 className="font-title text-title-lg text-primary">{service.title}</h4>
+          <h3 className="font-title text-title-lg text-primary">{service.title}</h3>
         </div>
       </header>
       <ul className="flex flex-col gap-gutter-sm text-on-surface font-body text-body-md">
@@ -41,9 +41,9 @@ export function WhatIDoSection() {
           <span className="font-mono text-mono-sm uppercase text-secondary">
             {WHAT_I_DO_CONTENT.kicker}
           </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
             {WHAT_I_DO_CONTENT.heading}
-          </h2>
+          </h1>
         </div>
 
         {WHAT_I_DO_CONTENT.tracks.map((track) => (
@@ -57,7 +57,7 @@ export function WhatIDoSection() {
                 <span className="font-mono text-mono-sm uppercase text-secondary">
                   {track.kicker}
                 </span>
-                <h3 className="font-headline text-headline-sm text-primary">{track.title}</h3>
+                <h2 className="font-headline text-headline-sm text-primary">{track.title}</h2>
               </div>
               <span className="font-mono text-mono-sm text-on-surface-muted">{track.meta}</span>
             </div>
