@@ -4,9 +4,10 @@ import { KiroSparkleIcon } from './KiroSparkleIcon';
 // Tracks which deferred chat turns have already revealed during this visit
 const revealedTurns = new Set<string>();
 
+const PROMPT_TRIGGER_DELAY_MS = 180;
 const RESPONSE_REVEAL_DELAY_MS = 260;
 const NO_SCROLL_DELAY_MS = 520;
-const MIN_SCROLL_OFFSET_PX = 16;
+const MIN_SCROLL_OFFSET_PX = 96;
 
 export function UserPromptBubble({ text }: { text: string }) {
   return (
@@ -110,12 +111,14 @@ export function DeferredChatTurn({
       triggered = true;
       cleanupListeners();
 
-      setPhase('prompt-visible');
       timerRef.current = window.setTimeout(() => {
-        revealedTurns.add(turnKey);
-        setPhase('revealed');
-        timerRef.current = null;
-      }, RESPONSE_REVEAL_DELAY_MS);
+        setPhase('prompt-visible');
+        timerRef.current = window.setTimeout(() => {
+          revealedTurns.add(turnKey);
+          setPhase('revealed');
+          timerRef.current = null;
+        }, RESPONSE_REVEAL_DELAY_MS);
+      }, PROMPT_TRIGGER_DELAY_MS);
     };
 
     const checkTrigger = () => {
@@ -145,9 +148,9 @@ export function DeferredChatTurn({
       if (scrollTop < MIN_SCROLL_OFFSET_PX) return;
 
       const rect = containerRef.current.getBoundingClientRect();
-      const enterThreshold = Math.min(96, rootRect.height * 0.14);
+      const enterThreshold = Math.min(200, rootRect.height * 0.28);
       const enteredView = rect.top <= rootRect.bottom - enterThreshold && rect.bottom >= rootRect.top;
-      const reachedBottom = scrollTop + clientHeight >= scrollHeight - 32;
+      const reachedBottom = scrollTop + clientHeight >= scrollHeight - 16;
 
       if (enteredView || reachedBottom) {
         startSequence();
