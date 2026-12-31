@@ -96,7 +96,7 @@ export function NextSectionLink({
     <nav
       ref={containerRef}
       aria-label={KEEP_EXPLORING_CONTENT.ariaLabel}
-      className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-6 sm:pb-7 lg:pb-8 mt-auto shrink-0"
+      className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-5 sm:pb-6 mt-auto shrink-0"
     >
       <div className="pt-4 border-t border-outline-variant/80 flex flex-col items-start gap-2.5 min-h-[214px]">
         {phase !== 'revealed' ? (
@@ -158,6 +158,10 @@ export function NextSectionLink({
           </>
         )}
       </div>
+
+      <p className="mt-3 pt-4 text-center font-body text-[12px] leading-[18px] text-on-surface-muted text-pretty">
+        {KEEP_EXPLORING_CONTENT.disclaimer}
+      </p>
     </nav>
   );
 }

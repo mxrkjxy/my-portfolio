@@ -108,10 +108,12 @@ export const NAV_ITEMS: NavItem[] = [
 export const KEEP_EXPLORING_CONTENT: {
   heading: string;
   ariaLabel: string;
+  disclaimer: string;
   prompts: Record<NavSectionKey, string>;
 } = {
   heading: 'Keep exploring',
   ariaLabel: 'Keep exploring',
+  disclaimer: `This isn't AI or a live model talking. Everything here was written by a real human, ${SITE_META.firstName}.`,
   prompts: {
     home: `Give me a quick overview of ${SITE_META.firstName}`,
     profile: `Tell me more about ${SITE_META.firstName}'s background`,
