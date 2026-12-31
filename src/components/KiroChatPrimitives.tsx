@@ -184,10 +184,16 @@ export function DeferredChatTurn({
     >
       {phase === 'idle' ? (
         <div className="invisible" aria-hidden="true">
+          <div className="pb-6 sm:pb-8">
+            <div className="h-px w-full" />
+          </div>
           <UserPromptBubble text={prompt} />
         </div>
       ) : (
         <div className={animateEnter ? 'kiro-turn-enter' : ''}>
+          <div className="pb-6 sm:pb-8" aria-hidden="true">
+            <div className="h-px w-full bg-outline-variant/90 dark:bg-white/[0.10]" />
+          </div>
           <UserPromptBubble text={prompt} />
         </div>
       )}
