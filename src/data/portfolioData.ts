@@ -89,6 +89,7 @@ export const SITE_META = {
   brandLetters: 'MJC',
   brandHomeAriaLabel: 'Mark Jay Cada — Home',
   skipToContentLabel: 'Skip to main content',
+  firstName: 'Mark',
   fullName: 'Mark Jay Cada',
   roleTitle: 'Software Engineer',
   resumeUrl: `${import.meta.env.BASE_URL}Mark-Jay-Cada-Resume.pdf`,
@@ -112,12 +113,12 @@ export const KEEP_EXPLORING_CONTENT: {
   heading: 'Keep exploring',
   ariaLabel: 'Keep exploring',
   prompts: {
-    home: 'Give me a quick overview of Mark',
-    profile: "Tell me more about Mark's background",
+    home: `Give me a quick overview of ${SITE_META.firstName}`,
+    profile: `Tell me more about ${SITE_META.firstName}'s background`,
     experience: 'Walk me through his work experience',
     'what-i-do': 'What kind of engineering work does he do?',
     tools: 'What technologies and tools does he use?',
-    contact: 'How can I get in touch with Mark?',
+    contact: `How can I get in touch with ${SITE_META.firstName}?`,
   },
 };
 
@@ -155,8 +156,8 @@ export const SIDEBAR_CONTENT = {
 
 export const HERO_CONTENT = {
   greeting: "// Hi, I'm",
-  firstName: 'Mark',
-  roleHeadline: 'Front-End Software Engineer',
+  firstName: SITE_META.firstName,
+  roleHeadline: SITE_META.roleTitle,
   subtitle:
     'Building reliable web applications and modernizing enterprise e-commerce platforms.',
   description:

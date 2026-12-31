@@ -59,7 +59,7 @@ export function ContactSection() {
         </div>
 
         <div className="xl:col-span-6">
-          <div className="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="bg-surface-card border border-outline-variant rounded-lg p-5 sm:p-gutter-lg flex flex-col gap-gutter-md">
             <h2 className="font-title text-title-md text-primary pb-gutter-xs border-b border-outline-variant">
               {CONTACT_CONTENT.detailsHeading}
             </h2>
@@ -74,14 +74,14 @@ export function ContactSection() {
                     alternate_email
                   </span>
                 </span>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 flex-1">
                   <dt className="font-body text-label-sm uppercase text-on-surface-muted">
                     {labels.email}
                   </dt>
-                  <dd className="font-body text-body-md text-primary flex flex-wrap sm:flex-nowrap items-center gap-1.5 min-w-0">
+                  <dd className="font-body text-body-md text-primary flex flex-nowrap items-center gap-1.5 min-w-0">
                     <a
                       href={`mailto:${info.email}`}
-                      className="hover:underline break-all sm:break-normal sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                      className="min-w-0 hover:underline break-all sm:break-normal sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
                     >
                       {info.email}
                     </a>

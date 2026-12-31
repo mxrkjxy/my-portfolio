@@ -257,7 +257,7 @@ export default function App() {
         expandSignal={expandSidebarSignal}
       />
 
-      <div className="flex-1 min-w-0 md:min-w-[calc(100vw-60px)] lg:min-w-0 h-full min-h-0 flex flex-col overflow-hidden">
+      <div className="flex-1 min-w-0 md:min-w-[calc(100vw-69px)] lg:min-w-0 h-full min-h-0 flex flex-col overflow-hidden">
         <PageHeader
           activePage={activePage}
           bgClass={PAGE_BG_CLASS[activePage]}

@@ -145,7 +145,7 @@ const DEFAULT_SIDEBAR_WIDTH = 284;
 const MIN_SIDEBAR_WIDTH = 256;
 const MAX_SIDEBAR_WIDTH_CAP = 400;
 const MIN_MAIN_CONTENT_WIDTH = 640;
-const COLLAPSED_DESKTOP_WIDTH = 68;
+const COLLAPSED_DESKTOP_WIDTH = 69;
 const COLLAPSE_DRAG_THRESHOLD = 196;
 const EXPAND_DRAG_THRESHOLD = 216;
 const HIDE_DRAG_THRESHOLD = 32;
@@ -179,13 +179,12 @@ function readStoredSidebarWidth(): number {
   return clampSidebarWidth(DEFAULT_SIDEBAR_WIDTH, maxWidth);
 }
 
-/* Fixed horizontal padding locks every icon to the exact same vertical axis in both states:
-   Mobile collapsed: 12px (px-3) + 36px (w-9) + 12px = 60px exact
-   Desktop collapsed: 14px (lg:px-3.5) + 40px (lg:w-10) + 14px = 68px exact */
-const ROW_PADDING = 'px-3 lg:px-3.5';
-const ICON_SLOT_MAIN = 'w-9 lg:w-10 h-10 shrink-0 inline-flex items-center justify-center';
-const ICON_SLOT_SUB = 'w-9 lg:w-10 h-9 shrink-0 inline-flex items-center justify-center';
-const ITEM_WIDTH_CLASS = (collapsed: boolean) => (collapsed ? 'w-9 lg:w-10' : 'w-full');
+/* Fixed horizontal padding locks every icon to the exact same vertical axis in all states:
+   Collapsed (tablet & desktop): 14px (px-3.5) + 40px (w-10) + 14px + 1px border-r = 69px exact */
+const ROW_PADDING = 'px-3.5';
+const ICON_SLOT_MAIN = 'w-10 h-10 shrink-0 inline-flex items-center justify-center';
+const ICON_SLOT_SUB = 'w-10 h-10 shrink-0 inline-flex items-center justify-center';
+const ITEM_WIDTH_CLASS = (collapsed: boolean) => (collapsed ? 'w-10' : 'w-full');
 const ITEM_HOVER_CLASS = 'hover:bg-primary/[0.06] dark:hover:bg-white/[0.07] hover:text-primary';
 const EASE_CLASS = 'duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
 
@@ -703,7 +702,7 @@ export function Sidebar({
                 isResizing
                   ? 'transition-none will-change-[width]'
                   : `transition-[width,visibility] ${EASE_CLASS} will-change-[width]`
-              } ${effectiveCollapsed ? 'w-[60px]' : 'w-[264px] sm:w-[284px]'}`
+              } ${effectiveCollapsed ? 'w-[69px]' : 'w-[264px] sm:w-[284px]'}`
         }`}
       >
         {/* Keep inner track at expanded width on tablet/desktop so text never wraps or reflows mid-transition */}
@@ -749,7 +748,7 @@ export function Sidebar({
               </button>
             ) : (
               <div className="flex items-center justify-between w-full min-w-0 gap-2">
-                <div className="pl-2 lg:pl-2.5 min-w-0 flex items-center">
+                <div className="pl-2.5 min-w-0 flex items-center">
                   <AnimatedLogo
                     braces={braces}
                     onClick={(e) => {
@@ -849,7 +848,7 @@ export function Sidebar({
               }
               {...getTooltipHandlers(SIDEBAR_CONTENT.linkedinLabel)}
               onClick={hideTooltip}
-              className={`flex items-center rounded-[8px] text-on-surface-muted ${ITEM_HOVER_CLASS} transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap h-9 ${ITEM_WIDTH_CLASS(
+              className={`flex items-center rounded-[8px] text-on-surface-muted ${ITEM_HOVER_CLASS} transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap h-10 ${ITEM_WIDTH_CLASS(
                 effectiveCollapsed
               )}`}
             >
@@ -883,7 +882,7 @@ export function Sidebar({
               }
               {...getTooltipHandlers(SIDEBAR_CONTENT.githubLabel)}
               onClick={hideTooltip}
-              className={`flex items-center rounded-[8px] text-on-surface-muted ${ITEM_HOVER_CLASS} transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap h-9 ${ITEM_WIDTH_CLASS(
+              className={`flex items-center rounded-[8px] text-on-surface-muted ${ITEM_HOVER_CLASS} transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap h-10 ${ITEM_WIDTH_CLASS(
                 effectiveCollapsed
               )}`}
             >
