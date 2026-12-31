@@ -219,13 +219,13 @@ export default function App() {
   const renderPage = () => {
     switch (activePage) {
       case 'profile':
-        return <ProfileSection />;
+        return <ProfileSection scrollRootRef={mainRef} />;
       case 'experience':
-        return <ExperienceSection />;
+        return <ExperienceSection scrollRootRef={mainRef} />;
       case 'what-i-do':
-        return <WhatIDoSection />;
+        return <WhatIDoSection scrollRootRef={mainRef} />;
       case 'tools':
-        return <ToolsSection />;
+        return <ToolsSection scrollRootRef={mainRef} />;
       case 'contact':
         return <ContactSection />;
       case 'home':

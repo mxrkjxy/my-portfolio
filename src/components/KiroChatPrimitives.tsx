@@ -1,4 +1,12 @@
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { KiroSparkleIcon } from './KiroSparkleIcon';
+
+// Tracks which deferred chat turns have already revealed during this visit
+const revealedTurns = new Set<string>();
+
+const RESPONSE_REVEAL_DELAY_MS = 260;
+const NO_SCROLL_DELAY_MS = 520;
+const MIN_SCROLL_OFFSET_PX = 16;
 
 export function UserPromptBubble({ text }: { text: string }) {
   return (
@@ -20,6 +28,170 @@ export function AssistantSparkleMarker() {
       aria-hidden="true"
     >
       <KiroSparkleIcon className="w-3.5 h-3.5" />
+    </div>
+  );
+}
+
+type TurnPhase = 'idle' | 'prompt-visible' | 'revealed';
+
+interface DeferredChatTurnProps {
+  turnKey: string;
+  prompt: string;
+  id?: string;
+  scrollRootRef?: RefObject<HTMLElement | null>;
+  children: ReactNode;
+}
+
+export function DeferredChatTurn({
+  turnKey,
+  prompt,
+  id,
+  scrollRootRef,
+  children,
+}: DeferredChatTurnProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | null>(null);
+  const autoTimerRef = useRef<number | null>(null);
+
+  const shouldRevealImmediately = () => {
+    if (revealedTurns.has(turnKey)) return true;
+    if (typeof window === 'undefined') return false;
+    if (id && window.location.hash === `#${id}`) return true;
+    if (
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const [animateEnter, setAnimateEnter] = useState(false);
+  const [phase, setPhase] = useState<TurnPhase>(() =>
+    shouldRevealImmediately() ? 'revealed' : 'idle'
+  );
+
+  useEffect(() => {
+    if (shouldRevealImmediately()) {
+      revealedTurns.add(turnKey);
+      setAnimateEnter(false);
+      setPhase('revealed');
+      return;
+    }
+
+    setAnimateEnter(true);
+    setPhase('idle');
+
+    const el = containerRef.current;
+    if (!el) {
+      revealedTurns.add(turnKey);
+      setPhase('revealed');
+      return;
+    }
+
+    const rootEl = scrollRootRef?.current ?? null;
+    let triggered = false;
+
+    const cleanupListeners = () => {
+      if (rootEl) {
+        rootEl.removeEventListener('scroll', checkTrigger);
+        rootEl.removeEventListener('scrollend', checkTrigger);
+      }
+      window.removeEventListener('scroll', checkTrigger);
+      window.removeEventListener('resize', checkTrigger);
+      if (autoTimerRef.current !== null) {
+        window.clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
+    };
+
+    const startSequence = () => {
+      if (triggered) return;
+      triggered = true;
+      cleanupListeners();
+
+      setPhase('prompt-visible');
+      timerRef.current = window.setTimeout(() => {
+        revealedTurns.add(turnKey);
+        setPhase('revealed');
+        timerRef.current = null;
+      }, RESPONSE_REVEAL_DELAY_MS);
+    };
+
+    const checkTrigger = () => {
+      if (triggered || !containerRef.current) return;
+
+      const rootRect = rootEl
+        ? rootEl.getBoundingClientRect()
+        : { top: 0, bottom: window.innerHeight, height: window.innerHeight };
+
+      const scrollTop = rootEl ? rootEl.scrollTop : window.scrollY;
+      const scrollHeight = rootEl ? rootEl.scrollHeight : document.documentElement.scrollHeight;
+      const clientHeight = rootEl ? rootEl.clientHeight : window.innerHeight;
+      const isScrollable = scrollHeight > clientHeight + 24;
+
+      if (!isScrollable) {
+        if (autoTimerRef.current === null) {
+          autoTimerRef.current = window.setTimeout(startSequence, NO_SCROLL_DELAY_MS);
+        }
+        return;
+      }
+
+      if (autoTimerRef.current !== null) {
+        window.clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
+
+      if (scrollTop < MIN_SCROLL_OFFSET_PX) return;
+
+      const rect = containerRef.current.getBoundingClientRect();
+      const enterThreshold = Math.min(96, rootRect.height * 0.14);
+      const enteredView = rect.top <= rootRect.bottom - enterThreshold && rect.bottom >= rootRect.top;
+      const reachedBottom = scrollTop + clientHeight >= scrollHeight - 32;
+
+      if (enteredView || reachedBottom) {
+        startSequence();
+      }
+    };
+
+    if (rootEl) {
+      rootEl.addEventListener('scroll', checkTrigger, { passive: true });
+      rootEl.addEventListener('scrollend', checkTrigger, { passive: true });
+    }
+    window.addEventListener('scroll', checkTrigger, { passive: true });
+    window.addEventListener('resize', checkTrigger);
+
+    const rafId = window.requestAnimationFrame(checkTrigger);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      cleanupListeners();
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [turnKey, id, scrollRootRef]);
+
+  return (
+    <div
+      ref={containerRef}
+      id={id}
+      className="scroll-mt-20 pt-1 sm:pt-2 flex flex-col gap-6 sm:gap-8"
+    >
+      {phase === 'idle' ? (
+        <div className="invisible" aria-hidden="true">
+          <UserPromptBubble text={prompt} />
+        </div>
+      ) : (
+        <div className={animateEnter ? 'kiro-turn-enter' : ''}>
+          <UserPromptBubble text={prompt} />
+        </div>
+      )}
+
+      {phase === 'revealed' && (
+        <div className={animateEnter ? 'kiro-turn-enter' : ''}>{children}</div>
+      )}
     </div>
   );
 }

@@ -1,10 +1,15 @@
+import type { RefObject } from 'react';
 import {
   EXPERIENCE_CONTENT,
   type EducationItem,
   type ExperienceCompany,
   type ExperienceRole,
 } from '../data/portfolioData';
-import { AssistantSparkleMarker, UserPromptBubble } from './KiroChatPrimitives';
+import {
+  AssistantSparkleMarker,
+  DeferredChatTurn,
+  UserPromptBubble,
+} from './KiroChatPrimitives';
 
 function formatDuration(startMonth: string, endMonth?: string): string {
   const [startYear, startM] = startMonth.split('-').map(Number);
@@ -103,7 +108,11 @@ function EducationEntry({ edu }: { edu: EducationItem }) {
   );
 }
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  scrollRootRef?: RefObject<HTMLElement | null>;
+}
+
+export function ExperienceSection({ scrollRootRef }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
@@ -130,27 +139,28 @@ export function ExperienceSection() {
           </div>
         </article>
 
-        {/* Turn 2: Follow-up prompt asking about education */}
-        <div className="pt-1 sm:pt-2">
-          <UserPromptBubble text={EXPERIENCE_CONTENT.prompts.education} />
-        </div>
+        {/* Turn 2: Deferred follow-up prompt and education response */}
+        <DeferredChatTurn
+          turnKey="experience-education"
+          prompt={EXPERIENCE_CONTENT.prompts.education}
+          scrollRootRef={scrollRootRef}
+        >
+          <article className="flex items-start gap-3 sm:gap-3.5">
+            <AssistantSparkleMarker />
+            <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
+              <h2 className="sr-only">Response: Education</h2>
+              <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+                {EXPERIENCE_CONTENT.intros.education}
+              </p>
 
-        {/* Turn 2: AI-style Markdown response covering education */}
-        <article className="flex items-start gap-3 sm:gap-3.5">
-          <AssistantSparkleMarker />
-          <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
-            <h2 className="sr-only">Response: Education</h2>
-            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
-              {EXPERIENCE_CONTENT.intros.education}
-            </p>
-
-            <div className="flex flex-col gap-5">
-              {EXPERIENCE_CONTENT.education.map((edu) => (
-                <EducationEntry key={`${edu.institution}-${edu.degree}`} edu={edu} />
-              ))}
+              <div className="flex flex-col gap-5">
+                {EXPERIENCE_CONTENT.education.map((edu) => (
+                  <EducationEntry key={`${edu.institution}-${edu.degree}`} edu={edu} />
+                ))}
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </DeferredChatTurn>
       </div>
     </section>
   );

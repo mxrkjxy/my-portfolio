@@ -452,6 +452,17 @@ body,
   animation-delay: 320ms;
 }
 
+/* Give Turn 1 prompt/reply a calm cadence; succeeding turns handle their own deferred skeleton load */
+.page-enter > section:is(#profile, #experience, #what-i-do, #tools) > div > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.page-enter > section:is(#profile, #experience, #what-i-do, #tools) > div > *:nth-child(2) {
+  animation-delay: 260ms;
+}
+.page-enter > section:is(#profile, #experience, #what-i-do, #tools) > div > *:nth-child(3) {
+  animation: none;
+}
+
 /* Stream inner hero lines like generated prompt output */
 .page-enter > section#home > div > div:first-child {
   animation: none;
@@ -595,6 +606,10 @@ body,
   animation: keep-exploring-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.kiro-turn-enter {
+  animation: kiro-stream-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-cursor,
   .page-enter,
@@ -602,6 +617,7 @@ body,
   .kiro-shimmer-text,
   .kiro-sparkle,
   .keep-exploring-reveal,
+  .kiro-turn-enter,
   .nav-link.is-squeezing .nav-brace:first-child,
   .nav-link.is-squeezing .nav-brace:last-child,
   .nav-link.is-squeezing .nav-link-label {
@@ -609,6 +625,7 @@ body,
   }
 
   .keep-exploring-reveal,
+  .kiro-turn-enter,
   .page-enter > section > div > *,
   .page-enter > section#home > div > div:first-child > * {
     animation: none;

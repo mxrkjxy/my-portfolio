@@ -1,5 +1,10 @@
+import type { RefObject } from 'react';
 import { WHAT_I_DO_CONTENT, type ServiceCard } from '../data/portfolioData';
-import { AssistantSparkleMarker, UserPromptBubble } from './KiroChatPrimitives';
+import {
+  AssistantSparkleMarker,
+  DeferredChatTurn,
+  UserPromptBubble,
+} from './KiroChatPrimitives';
 
 function CapabilityGroup({ service }: { service: ServiceCard }) {
   return (
@@ -22,7 +27,11 @@ function CapabilityGroup({ service }: { service: ServiceCard }) {
   );
 }
 
-export function WhatIDoSection() {
+interface WhatIDoSectionProps {
+  scrollRootRef?: RefObject<HTMLElement | null>;
+}
+
+export function WhatIDoSection({ scrollRootRef }: WhatIDoSectionProps) {
   const [frontendTrack, deliveryTrack] = WHAT_I_DO_CONTENT.tracks;
 
   return (
@@ -53,27 +62,29 @@ export function WhatIDoSection() {
           </div>
         </article>
 
-        {/* Turn 2: Follow-up prompt asking about testing, releases, and collaboration */}
-        <div id={deliveryTrack.id} className="scroll-mt-20 pt-1 sm:pt-2">
-          <UserPromptBubble text={WHAT_I_DO_CONTENT.prompts.delivery} />
-        </div>
+        {/* Turn 2: Deferred follow-up prompt and delivery response */}
+        <DeferredChatTurn
+          turnKey="services-delivery"
+          id={deliveryTrack.id}
+          prompt={WHAT_I_DO_CONTENT.prompts.delivery}
+          scrollRootRef={scrollRootRef}
+        >
+          <article className="flex items-start gap-3 sm:gap-3.5">
+            <AssistantSparkleMarker />
+            <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
+              <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+                <span className="sr-only">Response: </span>
+                {WHAT_I_DO_CONTENT.intros.delivery}
+              </p>
 
-        {/* Turn 2: AI-style Markdown response for delivery, stability, & AI workflows */}
-        <article className="flex items-start gap-3 sm:gap-3.5">
-          <AssistantSparkleMarker />
-          <div className="min-w-0 flex-1 flex flex-col gap-4 max-w-[68ch]">
-            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
-              <span className="sr-only">Response: </span>
-              {WHAT_I_DO_CONTENT.intros.delivery}
-            </p>
-
-            <div className="flex flex-col gap-5">
-              {deliveryTrack.services.map((service) => (
-                <CapabilityGroup key={service.title} service={service} />
-              ))}
+              <div className="flex flex-col gap-5">
+                {deliveryTrack.services.map((service) => (
+                  <CapabilityGroup key={service.title} service={service} />
+                ))}
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </DeferredChatTurn>
       </div>
     </section>
   );

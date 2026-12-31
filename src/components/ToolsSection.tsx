@@ -1,7 +1,16 @@
+import type { RefObject } from 'react';
 import { TOOLS_CONTENT } from '../data/portfolioData';
-import { AssistantSparkleMarker, UserPromptBubble } from './KiroChatPrimitives';
+import {
+  AssistantSparkleMarker,
+  DeferredChatTurn,
+  UserPromptBubble,
+} from './KiroChatPrimitives';
 
-export function ToolsSection() {
+interface ToolsSectionProps {
+  scrollRootRef?: RefObject<HTMLElement | null>;
+}
+
+export function ToolsSection({ scrollRootRef }: ToolsSectionProps) {
   return (
     <section
       id="tools"
@@ -42,41 +51,42 @@ export function ToolsSection() {
           </div>
         </article>
 
-        {/* Turn 2: Follow-up prompt asking what Mark is currently learning */}
-        <div className="pt-1 sm:pt-2">
-          <UserPromptBubble text={TOOLS_CONTENT.prompts.learning} />
-        </div>
+        {/* Turn 2: Deferred follow-up prompt and learning focus response */}
+        <DeferredChatTurn
+          turnKey="tools-learning"
+          prompt={TOOLS_CONTENT.prompts.learning}
+          scrollRootRef={scrollRootRef}
+        >
+          <article className="flex items-start gap-3 sm:gap-3.5">
+            <AssistantSparkleMarker />
+            <div className="min-w-0 flex-1 flex flex-col gap-3.5 max-w-[68ch]">
+              <h2 className="sr-only">Response: {TOOLS_CONTENT.learningHeading}</h2>
+              <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
+                {TOOLS_CONTENT.learningNote}
+              </p>
 
-        {/* Turn 2: AI-style Markdown response listing learning focus */}
-        <article className="flex items-start gap-3 sm:gap-3.5">
-          <AssistantSparkleMarker />
-          <div className="min-w-0 flex-1 flex flex-col gap-3.5 max-w-[68ch]">
-            <h2 className="sr-only">Response: {TOOLS_CONTENT.learningHeading}</h2>
-            <p className="font-body text-body-md leading-[1.6] text-on-surface text-pretty">
-              {TOOLS_CONTENT.learningNote}
-            </p>
-
-            <ul className="flex flex-col gap-2">
-              {TOOLS_CONTENT.learningItems.map((item) => (
-                <li key={item.label} className="flex items-start gap-3">
-                  <span
-                    className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent-text shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`font-body text-body-md leading-[1.6] text-pretty ${
-                      item.highlighted
-                        ? 'font-semibold text-primary'
-                        : 'text-on-surface/90 dark:text-on-surface-muted'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
+              <ul className="flex flex-col gap-2">
+                {TOOLS_CONTENT.learningItems.map((item) => (
+                  <li key={item.label} className="flex items-start gap-3">
+                    <span
+                      className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent-text shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`font-body text-body-md leading-[1.6] text-pretty ${
+                        item.highlighted
+                          ? 'font-semibold text-primary'
+                          : 'text-on-surface/90 dark:text-on-surface-muted'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </DeferredChatTurn>
       </div>
     </section>
   );
