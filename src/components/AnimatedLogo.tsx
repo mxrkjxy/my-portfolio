@@ -92,7 +92,7 @@ interface AnimatedLogoProps {
 export function AnimatedLogo({ braces, onClick, className = '' }: AnimatedLogoProps) {
   return (
     <a
-      href="#home"
+      href={import.meta.env.BASE_URL}
       onClick={onClick}
       aria-label={SITE_META.brandHomeAriaLabel}
       className={`inline-flex items-baseline font-mono text-headline-sm text-primary tracking-tight transition-colors duration-state-change ease-state-change hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent rounded whitespace-nowrap shrink-0 ${className}`}

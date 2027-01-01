@@ -22,7 +22,10 @@ export function NextSectionLink({
   scrollRootRef,
   enabled = true,
 }: NextSectionLinkProps) {
-  const otherPages = NAV_ITEMS.filter((item) => item.id !== currentPage);
+  const otherPages = NAV_ITEMS.filter(
+    (item): item is typeof item & { id: Exclude<NavSectionKey, 'new'> } =>
+      item.id !== currentPage && item.id !== 'new'
+  );
   const containerRef = useRef<HTMLElement>(null);
   const timerRef = useRef<number | null>(null);
 
@@ -146,7 +149,7 @@ export function NextSectionLink({
       className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-5 sm:pb-6 mt-auto shrink-0"
     >
       <div
-        className={`pt-4 flex flex-col items-start gap-2.5 min-h-[214px] ${
+        className={`pt-4 flex flex-col items-start gap-2.5 min-h-[208px] ${
           showSection ? 'border-t border-outline-variant/80' : ''
         }`}
       >

@@ -79,6 +79,15 @@ body,
   overflow: hidden;
 }
 
+@media (max-height: 415px) {
+  html,
+  body,
+  #root {
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
 @theme {
   --color-primary: var(--mjc-primary);
   --color-on-primary: var(--mjc-on-primary);
@@ -453,40 +462,14 @@ body,
 }
 
 /* Give Turn 1 prompt/reply a calm cadence; succeeding turns handle their own deferred skeleton load */
-.page-enter > section:is(#profile, #experience, #services, #tools) > div > *:nth-child(1) {
+.page-enter > section:is(#profile, #experience, #services, #tools, #projects) > div > *:nth-child(1) {
   animation-delay: 0ms;
 }
-.page-enter > section:is(#profile, #experience, #services, #tools) > div > *:nth-child(2) {
+.page-enter > section:is(#profile, #experience, #services, #tools, #projects) > div > *:nth-child(2) {
   animation-delay: 260ms;
 }
-.page-enter > section:is(#profile, #experience, #services, #tools) > div > *:nth-child(3) {
+.page-enter > section:is(#profile, #experience, #services, #tools, #projects) > div > *:nth-child(3) {
   animation: none;
-}
-
-/* Stream inner hero lines like generated prompt output */
-.page-enter > section#home > div > div:first-child {
-  animation: none;
-}
-.page-enter > section#home > div > div:first-child > * {
-  animation: kiro-stream-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.page-enter > section#home > div > div:first-child > *:nth-child(1) {
-  animation-delay: 0ms;
-}
-.page-enter > section#home > div > div:first-child > *:nth-child(2) {
-  animation-delay: 55ms;
-}
-.page-enter > section#home > div > div:first-child > *:nth-child(3) {
-  animation-delay: 110ms;
-}
-.page-enter > section#home > div > div:first-child > *:nth-child(4) {
-  animation-delay: 165ms;
-}
-.page-enter > section#home > div > div:first-child > *:nth-child(5) {
-  animation-delay: 220ms;
-}
-.page-enter > section#home > div > div:last-child {
-  animation-delay: 280ms;
 }
 
 @keyframes app-tooltip-enter-right {
@@ -610,6 +593,36 @@ body,
   animation: kiro-stream-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes kiro-send-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(124, 58, 237, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+  }
+}
+
+@keyframes kiro-arrow-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-2px);
+  }
+}
+
+.kiro-send-ready {
+  animation: kiro-send-pulse 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kiro-arrow-ready {
+  animation: kiro-arrow-nudge 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-cursor,
   .page-enter,
@@ -618,6 +631,8 @@ body,
   .kiro-sparkle,
   .keep-exploring-reveal,
   .kiro-turn-enter,
+  .kiro-send-ready,
+  .kiro-arrow-ready,
   .nav-link.is-squeezing .nav-brace:first-child,
   .nav-link.is-squeezing .nav-brace:last-child,
   .nav-link.is-squeezing .nav-link-label {
@@ -626,8 +641,7 @@ body,
 
   .keep-exploring-reveal,
   .kiro-turn-enter,
-  .page-enter > section > div > *,
-  .page-enter > section#home > div > div:first-child > * {
+  .page-enter > section > div > * {
     animation: none;
     opacity: 1;
     transform: none;

@@ -43,7 +43,7 @@ export function PageHeader({
   onShowDesktopSidebar,
 }: PageHeaderProps) {
   const currentNav = NAV_ITEMS.find((item) => item.id === activePage);
-  const pageTitle = currentNav?.label ?? 'Home';
+  const pageTitle = activePage === 'new' ? 'Welcome' : (currentNav?.label ?? 'Welcome');
   const isContactPage = activePage === 'contact';
   const menuTooltip = useTooltip({
     placement: 'bottom',

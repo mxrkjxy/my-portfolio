@@ -279,6 +279,107 @@ export function Sidebar({
   const hideTooltip = railTooltip.hide;
   const getTooltipHandlers = railTooltip.getTriggerProps;
 
+  const navScrollRef = useRef<HTMLDivElement>(null);
+  const [navScrollFade, setNavScrollFade] = useState({ top: false, bottom: false });
+
+  useEffect(() => {
+    const el = navScrollRef.current;
+    if (!el) return;
+
+    const updateFade = () => {
+      const hasSpace = el.clientHeight > 0;
+      const top = hasSpace && el.scrollTop > 2;
+      const bottom = hasSpace && el.scrollTop + el.clientHeight < el.scrollHeight - 2;
+      setNavScrollFade((prev) =>
+        prev.top === top && prev.bottom === bottom ? prev : { top, bottom }
+      );
+    };
+
+    updateFade();
+    el.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateFade) : null;
+    resizeObserver?.observe(el);
+
+    return () => {
+      el.removeEventListener('scroll', updateFade);
+      window.removeEventListener('resize', updateFade);
+      resizeObserver?.disconnect();
+    };
+  }, [effectiveCollapsed, mobileOpen, isEffectivelyHidden]);
+
+  const newNavItem = NAV_ITEMS.find((item) => item.id === 'new');
+  const scrollableNavItems = NAV_ITEMS.filter((item) => item.id !== 'new');
+
+  const renderNavItem = (item: (typeof NAV_ITEMS)[number]) => {
+    const isActive = activeNav === item.id;
+    const isNewAction = item.id === 'new';
+    const tooltipLabel = item.tooltip ?? item.label;
+    return (
+      <a
+        key={item.id}
+        href={item.href}
+        aria-current={isActive ? 'true' : undefined}
+        aria-label={effectiveCollapsed ? tooltipLabel : undefined}
+        {...getTooltipHandlers(tooltipLabel)}
+        onClick={(e) => {
+          e.preventDefault();
+          handleSelectNav(item.id);
+        }}
+        className={`group flex items-center rounded-[8px] overflow-hidden transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap shrink-0 h-10 ${ITEM_WIDTH_CLASS(
+          effectiveCollapsed
+        )} ${
+          isNewAction
+            ? isActive
+              ? 'bg-primary/[0.08] dark:bg-white/[0.07] text-primary font-medium'
+              : `text-primary ${ITEM_HOVER_CLASS} font-medium`
+            : isActive
+              ? 'bg-primary/[0.08] dark:bg-white/[0.08] text-primary font-medium'
+              : `text-on-surface-muted ${ITEM_HOVER_CLASS} font-medium`
+        }`}
+      >
+        <span className={ICON_SLOT_MAIN} aria-hidden="true">
+          {isNewAction ? (
+            <span
+              className={`w-[30px] h-[30px] rounded-[8px] inline-flex items-center justify-center transition-colors duration-state-change ease-state-change ${
+                isActive
+                  ? 'bg-primary/[0.11] dark:bg-white/[0.12]'
+                  : 'bg-primary/[0.08] dark:bg-white/[0.09] group-hover:bg-primary/[0.12] dark:group-hover:bg-white/[0.12]'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined sidebar-icon-thin text-[19px] transition-colors ${
+                  isActive ? 'text-accent-text' : 'text-primary'
+                }`}
+              >
+                {item.icon}
+              </span>
+            </span>
+          ) : (
+            <span
+              className={`material-symbols-outlined sidebar-icon-thin text-[20px] transition-colors ${
+                isActive
+                  ? 'text-accent-text'
+                  : 'text-on-surface-muted group-hover:text-primary'
+              }`}
+            >
+              {item.icon}
+            </span>
+          )}
+        </span>
+        <span
+          className={`pl-1.5 font-body text-body-sm font-medium pr-3 ${revealClass(
+            effectiveCollapsed
+          )}`}
+        >
+          {item.label}
+        </span>
+      </a>
+    );
+  };
+
   useEffect(() => {
     latestWidthRef.current = sidebarWidth;
   }, [sidebarWidth]);
@@ -753,7 +854,7 @@ export function Sidebar({
                     braces={braces}
                     onClick={(e) => {
                       e?.preventDefault();
-                      handleSelectNav('home');
+                      handleSelectNav('new');
                     }}
                   />
                 </div>
@@ -779,55 +880,45 @@ export function Sidebar({
             )}
           </div>
 
-          {/* Scrollable middle zone: Primary Nav + Lower Quick Links */}
-          <div className="flex flex-col flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar">
-            {/* Primary Section Navigation — larger icons & generous vertical breathing room */}
+          {/* Middle zone: Pinned New button, scrollable Profile–Contact menu with fades, pinned Quick Links */}
+          <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+            {/* Primary Section Navigation */}
             <nav
-            aria-label={HEADER_CONTENT.primaryNavAriaLabel}
-            className={`flex flex-col gap-1.5 pt-0 pb-4 ${ROW_PADDING}`}
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  aria-current={isActive ? 'true' : undefined}
-                  aria-label={effectiveCollapsed ? item.label : undefined}
-                  {...getTooltipHandlers(item.label)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectNav(item.id);
-                  }}
-                  className={`group flex items-center rounded-[8px] overflow-hidden transition-[width,background-color,color] ${EASE_CLASS} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent whitespace-nowrap h-10 ${ITEM_WIDTH_CLASS(
-                    effectiveCollapsed
-                  )} ${
-                    isActive
-                      ? 'bg-primary/[0.08] dark:bg-white/[0.08] text-primary font-medium'
-                      : `text-on-surface-muted ${ITEM_HOVER_CLASS} font-medium`
-                  }`}
+              aria-label={HEADER_CONTENT.primaryNavAriaLabel}
+              className="flex flex-col flex-1 min-h-0"
+            >
+              {newNavItem && (
+                <div className={`shrink-0 pb-1.5 ${ROW_PADDING}`}>
+                  {renderNavItem(newNavItem)}
+                </div>
+              )}
+
+              <div className="relative flex-1 min-h-[98px] flex flex-col overflow-hidden">
+                <div
+                  ref={navScrollRef}
+                  className={`flex flex-col gap-1.5 flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar py-0.5 pb-3 ${ROW_PADDING}`}
                 >
-                  <span className={ICON_SLOT_MAIN} aria-hidden="true">
-                    <span
-                      className={`material-symbols-outlined sidebar-icon-thin text-[20px] transition-colors ${
-                        isActive
-                          ? 'text-accent-text'
-                          : 'text-on-surface-muted group-hover:text-primary'
-                      }`}
-                    >
-                      {item.icon}
-                    </span>
-                  </span>
-                  <span className={`pl-1.5 font-body text-body-sm font-medium pr-3 ${revealClass(effectiveCollapsed)}`}>
-                    {item.label}
-                  </span>
-                </a>
-              );
-            })}
-          </nav>
+                  {scrollableNavItems.map(renderNavItem)}
+                </div>
+
+                {/* Dynamic scroll fades signaling more menus above/below */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-7 max-h-[50%] bg-gradient-to-b from-surface-container via-surface-container/80 to-transparent transition-opacity duration-200 ${
+                    navScrollFade.top ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 bottom-0 h-8 max-h-[50%] bg-gradient-to-t from-surface-container via-surface-container/80 to-transparent transition-opacity duration-200 ${
+                    navScrollFade.bottom ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </div>
+            </nav>
 
           {/* Secondary Quick Links Section — smaller utility icons anchored in the lower zone */}
-          <div className={`mt-auto flex flex-col gap-1 py-3 ${ROW_PADDING}`}>
+          <div className={`mt-auto shrink-0 flex flex-col gap-1 py-3 ${ROW_PADDING}`}>
             <span
               aria-hidden={effectiveCollapsed}
               className={`h-5 px-2.5 mb-0.5 font-body text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-muted flex items-center ${revealClass(

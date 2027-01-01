@@ -8,10 +8,11 @@ import { useAnimatedBraces } from './components/AnimatedLogo';
 import { BackToTop } from './components/BackToTop';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
-import { HeroSection } from './components/HeroSection';
+import { NewWelcomeSection } from './components/NewWelcomeSection';
 import { NextSectionLink } from './components/NextSectionLink';
 import { PageHeader } from './components/PageHeader';
 import { ProfileSection } from './components/ProfileSection';
+import { ProjectsSection } from './components/ProjectsSection';
 import { Sidebar } from './components/Sidebar';
 import { ToolsSection } from './components/ToolsSection';
 import { WhatIDoSection } from './components/WhatIDoSection';
@@ -19,11 +20,12 @@ import { NAV_ITEMS, SITE_META, type NavSectionKey } from './data/portfolioData';
 import { setBrowserThemeColor, useTheme, type ThemeMode } from './hooks/useTheme';
 
 const VALID_PAGES = new Set<NavSectionKey>([
-  'home',
+  'new',
   'profile',
   'experience',
   'services',
   'tools',
+  'projects',
   'contact',
 ]);
 
@@ -40,29 +42,32 @@ const PAGES_WITH_DEFERRED_TURN = new Set<NavSectionKey>([
 ]);
 
 const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
-  home: 'bg-surface',
+  new: 'bg-surface',
   profile: 'bg-surface-container-low',
   experience: 'bg-surface-container-low',
   services: 'bg-surface-container-low',
   tools: 'bg-surface-container-low',
+  projects: 'bg-surface-container-low',
   contact: 'bg-surface',
 };
 
 const PAGE_THEME_COLOR: Record<ThemeMode, Record<NavSectionKey, string>> = {
   light: {
-    home: '#FAF8FC',
+    new: '#FAF8FC',
     profile: '#FFFFFF',
     experience: '#FFFFFF',
     services: '#FFFFFF',
     tools: '#FFFFFF',
+    projects: '#FFFFFF',
     contact: '#FAF8FC',
   },
   dark: {
-    home: '#17151B',
+    new: '#17151B',
     profile: '#1C1922',
     experience: '#1C1922',
     services: '#1C1922',
     tools: '#1C1922',
+    projects: '#1C1922',
     contact: '#17151B',
   },
 };
@@ -74,11 +79,11 @@ const DRAWER_THEME_COLOR: Record<ThemeMode, string> = {
 
 function resolveHash(): { page: NavSectionKey; subAnchor: string | null } {
   if (typeof window === 'undefined') {
-    return { page: 'home', subAnchor: null };
+    return { page: 'new', subAnchor: null };
   }
   const raw = window.location.hash.replace(/^#/, '').trim();
   if (!raw || raw === 'main-content') {
-    return { page: 'home', subAnchor: null };
+    return { page: 'new', subAnchor: null };
   }
   if (raw in SUB_ANCHOR_TO_PAGE) {
     return { page: SUB_ANCHOR_TO_PAGE[raw], subAnchor: raw };
@@ -86,7 +91,7 @@ function resolveHash(): { page: NavSectionKey; subAnchor: string | null } {
   if (VALID_PAGES.has(raw as NavSectionKey)) {
     return { page: raw as NavSectionKey, subAnchor: null };
   }
-  return { page: 'home', subAnchor: null };
+  return { page: 'new', subAnchor: null };
 }
 
 export default function App() {
@@ -127,7 +132,7 @@ export default function App() {
   useEffect(() => {
     const label = NAV_ITEMS.find((item) => item.id === activePage)?.label;
     document.title =
-      activePage === 'home' || !label
+      activePage === 'new' || !label
         ? `Portfolio — ${SITE_META.fullName}`
         : `${label} — ${SITE_META.fullName}`;
   }, [activePage]);
@@ -137,9 +142,15 @@ export default function App() {
     setMobileMenuOpen(false);
 
     if (typeof window !== 'undefined') {
-      const nextHash = subAnchor ? `#${subAnchor}` : `#${section}`;
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
+      if (section === 'new' && !subAnchor) {
+        if (window.location.hash) {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+      } else {
+        const nextHash = subAnchor ? `#${subAnchor}` : `#${section}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
       }
 
       if (subAnchor) {
@@ -162,6 +173,9 @@ export default function App() {
   useEffect(() => {
     const { page, subAnchor } = resolveHash();
     setActivePage(page);
+    if (window.location.hash === '#new' || window.location.hash === '#home') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     if (subAnchor) {
       window.requestAnimationFrame(() => {
         document.getElementById(subAnchor)?.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -171,6 +185,9 @@ export default function App() {
     const onHashChange = () => {
       const resolved = resolveHash();
       setActivePage(resolved.page);
+      if (window.location.hash === '#new' || window.location.hash === '#home') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       if (resolved.subAnchor) {
         window.requestAnimationFrame(() => {
           document
@@ -238,6 +255,10 @@ export default function App() {
 
   const renderPage = () => {
     switch (activePage) {
+      case 'new':
+        return <NewWelcomeSection onNavClick={navigateTo} />;
+      case 'projects':
+        return <ProjectsSection />;
       case 'profile':
         return (
           <ProfileSection
@@ -268,14 +289,14 @@ export default function App() {
         );
       case 'contact':
         return <ContactSection />;
-      case 'home':
+      case 'new':
       default:
-        return <HeroSection onNavClick={navigateTo} />;
+        return <NewWelcomeSection onNavClick={navigateTo} />;
     }
   };
 
   return (
-    <div className="fixed inset-0 flex flex-row overflow-hidden bg-surface text-on-surface font-body">
+    <div className="h-full min-h-[416px] w-full flex flex-row overflow-hidden bg-surface text-on-surface font-body">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-[10px] focus:bg-accent focus:text-on-accent focus:font-body focus:text-label-lg focus:outline-none focus:ring-2 focus:ring-primary"
@@ -316,12 +337,14 @@ export default function App() {
         >
           <div key={activePage} className="page-enter flex-1 flex flex-col">
             {renderPage()}
-            <NextSectionLink
-              currentPage={activePage}
-              onNavClick={navigateTo}
-              scrollRootRef={mainRef}
-              enabled={isPreviousTurnReady}
-            />
+            {activePage !== 'new' && (
+              <NextSectionLink
+                currentPage={activePage}
+                onNavClick={navigateTo}
+                scrollRootRef={mainRef}
+                enabled={isPreviousTurnReady}
+              />
+            )}
           </div>
         </main>
       </div>
