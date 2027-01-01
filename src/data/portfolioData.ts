@@ -2,7 +2,7 @@ export type NavSectionKey =
   | 'home'
   | 'profile'
   | 'experience'
-  | 'what-i-do'
+  | 'services'
   | 'tools'
   | 'contact';
 
@@ -100,7 +100,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', href: '#home', label: 'Home', icon: 'home' },
   { id: 'profile', href: '#profile', label: 'Profile', icon: 'person' },
   { id: 'experience', href: '#experience', label: 'Experience', icon: 'work' },
-  { id: 'what-i-do', href: '#what-i-do', label: 'Services', icon: 'code' },
+  { id: 'services', href: '#services', label: 'Services', icon: 'code' },
   { id: 'tools', href: '#tools', label: 'Tech Stack', icon: 'stack' },
   { id: 'contact', href: '#contact', label: 'Contact', icon: 'mail' },
 ];
@@ -118,7 +118,7 @@ export const KEEP_EXPLORING_CONTENT: {
     home: `Give me a quick overview of ${SITE_META.firstName}`,
     profile: `Tell me more about ${SITE_META.firstName}'s background`,
     experience: `Walk me through ${SITE_META.firstName}'s work experience`,
-    'what-i-do': `What kind of engineering work does ${SITE_META.firstName} do?`,
+    services: `What kind of engineering work does ${SITE_META.firstName} do?`,
     tools: `What technologies and tools does ${SITE_META.firstName} use?`,
     contact: `How can I get in touch with ${SITE_META.firstName}?`,
   },
@@ -128,7 +128,7 @@ export const TRACKED_SECTIONS: { id: string; nav: NavSectionKey }[] = [
   { id: 'home', nav: 'home' },
   { id: 'profile', nav: 'profile' },
   { id: 'experience', nav: 'experience' },
-  { id: 'what-i-do', nav: 'what-i-do' },
+  { id: 'services', nav: 'services' },
   { id: 'tools', nav: 'tools' },
   { id: 'contact', nav: 'contact' },
 ];
@@ -168,17 +168,17 @@ export const HERO_CONTENT = {
     {
       label: 'Front-End Engineering',
       href: '#track-frontend-dev',
-      navSection: 'what-i-do',
+      navSection: 'services',
     },
     {
       label: 'Legacy Modernization',
       href: '#track-frontend-dev',
-      navSection: 'what-i-do',
+      navSection: 'services',
     },
     {
       label: 'AI-Assisted Delivery',
       href: '#track-engineering-delivery',
-      navSection: 'what-i-do',
+      navSection: 'services',
     },
   ] satisfies HeroFocusArea[],
   primaryCtaLabel: "Let's Connect",
@@ -358,7 +358,7 @@ export const WHAT_I_DO_CONTENT = {
   kicker: '// Services',
   heading: 'Core software engineering focus areas',
   prompts: {
-    overview: KEEP_EXPLORING_CONTENT.prompts['what-i-do'],
+    overview: KEEP_EXPLORING_CONTENT.prompts.services,
     delivery: 'How does he handle testing, releases, and team collaboration?',
   },
   intros: {

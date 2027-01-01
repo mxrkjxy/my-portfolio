@@ -8,9 +8,10 @@ import {
 
 interface ToolsSectionProps {
   scrollRootRef?: RefObject<HTMLElement | null>;
+  onTurnComplete?: () => void;
 }
 
-export function ToolsSection({ scrollRootRef }: ToolsSectionProps) {
+export function ToolsSection({ scrollRootRef, onTurnComplete }: ToolsSectionProps) {
   return (
     <section
       id="tools"
@@ -56,6 +57,7 @@ export function ToolsSection({ scrollRootRef }: ToolsSectionProps) {
           turnKey="tools-learning"
           prompt={TOOLS_CONTENT.prompts.learning}
           scrollRootRef={scrollRootRef}
+          onComplete={onTurnComplete}
         >
           <article className="flex items-start gap-3 sm:gap-3.5">
             <AssistantSparkleMarker />

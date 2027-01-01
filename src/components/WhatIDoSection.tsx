@@ -29,14 +29,15 @@ function CapabilityGroup({ service }: { service: ServiceCard }) {
 
 interface WhatIDoSectionProps {
   scrollRootRef?: RefObject<HTMLElement | null>;
+  onTurnComplete?: () => void;
 }
 
-export function WhatIDoSection({ scrollRootRef }: WhatIDoSectionProps) {
+export function WhatIDoSection({ scrollRootRef, onTurnComplete }: WhatIDoSectionProps) {
   const [frontendTrack, deliveryTrack] = WHAT_I_DO_CONTENT.tracks;
 
   return (
     <section
-      id="what-i-do"
+      id="services"
       className="scroll-mt-0 pt-section-sm pb-8 lg:pt-12 lg:pb-10 bg-surface-container-low"
     >
       <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col gap-6 sm:gap-8">
@@ -68,6 +69,7 @@ export function WhatIDoSection({ scrollRootRef }: WhatIDoSectionProps) {
           id={deliveryTrack.id}
           prompt={WHAT_I_DO_CONTENT.prompts.delivery}
           scrollRootRef={scrollRootRef}
+          onComplete={onTurnComplete}
         >
           <article className="flex items-start gap-3 sm:gap-3.5">
             <AssistantSparkleMarker />

@@ -22,21 +22,28 @@ const VALID_PAGES = new Set<NavSectionKey>([
   'home',
   'profile',
   'experience',
-  'what-i-do',
+  'services',
   'tools',
   'contact',
 ]);
 
 const SUB_ANCHOR_TO_PAGE: Record<string, NavSectionKey> = {
-  'track-frontend-dev': 'what-i-do',
-  'track-engineering-delivery': 'what-i-do',
+  'track-frontend-dev': 'services',
+  'track-engineering-delivery': 'services',
 };
+
+const PAGES_WITH_DEFERRED_TURN = new Set<NavSectionKey>([
+  'profile',
+  'experience',
+  'services',
+  'tools',
+]);
 
 const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
   home: 'bg-surface',
   profile: 'bg-surface-container-low',
   experience: 'bg-surface-container-low',
-  'what-i-do': 'bg-surface-container-low',
+  services: 'bg-surface-container-low',
   tools: 'bg-surface-container-low',
   contact: 'bg-surface',
 };
@@ -46,7 +53,7 @@ const PAGE_THEME_COLOR: Record<ThemeMode, Record<NavSectionKey, string>> = {
     home: '#FAF8FC',
     profile: '#FFFFFF',
     experience: '#FFFFFF',
-    'what-i-do': '#FFFFFF',
+    services: '#FFFFFF',
     tools: '#FFFFFF',
     contact: '#FAF8FC',
   },
@@ -54,7 +61,7 @@ const PAGE_THEME_COLOR: Record<ThemeMode, Record<NavSectionKey, string>> = {
     home: '#17151B',
     profile: '#1C1922',
     experience: '#1C1922',
-    'what-i-do': '#1C1922',
+    services: '#1C1922',
     tools: '#1C1922',
     contact: '#17151B',
   },
@@ -91,7 +98,20 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [expandSidebarSignal, setExpandSidebarSignal] = useState(0);
+  const [readyPages, setReadyPages] = useState<Set<NavSectionKey>>(() => new Set());
   const mainRef = useRef<HTMLElement>(null);
+
+  const markPageReady = useCallback((page: NavSectionKey) => {
+    setReadyPages((prev) => {
+      if (prev.has(page)) return prev;
+      const next = new Set(prev);
+      next.add(page);
+      return next;
+    });
+  }, []);
+
+  const isPreviousTurnReady =
+    !PAGES_WITH_DEFERRED_TURN.has(activePage) || readyPages.has(activePage);
 
   useEffect(() => {
     const color = mobileMenuOpen
@@ -219,13 +239,33 @@ export default function App() {
   const renderPage = () => {
     switch (activePage) {
       case 'profile':
-        return <ProfileSection scrollRootRef={mainRef} />;
+        return (
+          <ProfileSection
+            scrollRootRef={mainRef}
+            onTurnComplete={() => markPageReady('profile')}
+          />
+        );
       case 'experience':
-        return <ExperienceSection scrollRootRef={mainRef} />;
-      case 'what-i-do':
-        return <WhatIDoSection scrollRootRef={mainRef} />;
+        return (
+          <ExperienceSection
+            scrollRootRef={mainRef}
+            onTurnComplete={() => markPageReady('experience')}
+          />
+        );
+      case 'services':
+        return (
+          <WhatIDoSection
+            scrollRootRef={mainRef}
+            onTurnComplete={() => markPageReady('services')}
+          />
+        );
       case 'tools':
-        return <ToolsSection scrollRootRef={mainRef} />;
+        return (
+          <ToolsSection
+            scrollRootRef={mainRef}
+            onTurnComplete={() => markPageReady('tools')}
+          />
+        );
       case 'contact':
         return <ContactSection />;
       case 'home':
@@ -280,6 +320,7 @@ export default function App() {
               currentPage={activePage}
               onNavClick={navigateTo}
               scrollRootRef={mainRef}
+              enabled={isPreviousTurnReady}
             />
           </div>
         </main>

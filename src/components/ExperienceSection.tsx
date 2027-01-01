@@ -64,20 +64,24 @@ function RoleEntry({ role }: { role: ExperienceRole }) {
 
 function CompanyEntry({ company }: { company: ExperienceCompany }) {
   const totalDuration = formatDuration(company.startMonth, company.endMonth);
-  const metaParts = [company.location, company.arrangement].filter(Boolean);
+  const arrangementLabel = company.arrangement?.replace(/\s*·\s*/g, ', ');
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-0.5">
         <h2 className="font-title text-title-lg text-primary">{company.name}</h2>
-        {metaParts.length > 0 && (
-          <p className="font-body text-body-sm text-on-surface-muted">
-            {metaParts.join(' · ')}
-          </p>
-        )}
-        <p className="font-body text-body-sm tabular-nums text-on-surface-muted">
-          {company.period} · {totalDuration}
+        <p className="font-body text-body-sm tabular-nums text-on-surface-muted text-pretty">
+          {company.period} ({totalDuration})
+          {arrangementLabel && (
+            <>
+              {' · '}
+              <span className="whitespace-nowrap">{arrangementLabel}</span>
+            </>
+          )}
         </p>
+        {company.location && (
+          <p className="font-body text-body-sm text-on-surface-muted">{company.location}</p>
+        )}
       </div>
 
       <div className="border-l-2 border-outline-variant/80 pl-4 sm:pl-5 flex flex-col gap-6">
@@ -90,15 +94,16 @@ function CompanyEntry({ company }: { company: ExperienceCompany }) {
 }
 
 function EducationEntry({ edu }: { edu: EducationItem }) {
-  const details = [edu.institution, edu.location].filter(Boolean).join(' · ');
-
   return (
     <div className="flex flex-col gap-0.5">
       <h3 className="font-title text-title-md text-primary">{edu.degree}</h3>
       <p className="font-body text-body-md text-on-surface/90 dark:text-on-surface-muted">
-        {details}
+        {edu.institution}
       </p>
       <p className="font-body text-body-sm tabular-nums text-on-surface-muted">{edu.date}</p>
+      {edu.location && (
+        <p className="font-body text-body-sm text-on-surface-muted">{edu.location}</p>
+      )}
       {edu.award && (
         <p className="font-body text-body-sm font-medium text-accent-text pt-1">
           {EXPERIENCE_CONTENT.awardLabel}: {edu.award}
@@ -110,9 +115,10 @@ function EducationEntry({ edu }: { edu: EducationItem }) {
 
 interface ExperienceSectionProps {
   scrollRootRef?: RefObject<HTMLElement | null>;
+  onTurnComplete?: () => void;
 }
 
-export function ExperienceSection({ scrollRootRef }: ExperienceSectionProps) {
+export function ExperienceSection({ scrollRootRef, onTurnComplete }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
@@ -144,6 +150,7 @@ export function ExperienceSection({ scrollRootRef }: ExperienceSectionProps) {
           turnKey="experience-education"
           prompt={EXPERIENCE_CONTENT.prompts.education}
           scrollRootRef={scrollRootRef}
+          onComplete={onTurnComplete}
         >
           <article className="flex items-start gap-3 sm:gap-3.5">
             <AssistantSparkleMarker />

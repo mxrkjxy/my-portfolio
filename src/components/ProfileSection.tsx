@@ -8,9 +8,10 @@ import {
 
 interface ProfileSectionProps {
   scrollRootRef?: RefObject<HTMLElement | null>;
+  onTurnComplete?: () => void;
 }
 
-export function ProfileSection({ scrollRootRef }: ProfileSectionProps) {
+export function ProfileSection({ scrollRootRef, onTurnComplete }: ProfileSectionProps) {
   return (
     <section
       id="profile"
@@ -48,6 +49,7 @@ export function ProfileSection({ scrollRootRef }: ProfileSectionProps) {
           turnKey="profile-values"
           prompt={PROFILE_CONTENT.prompts.values}
           scrollRootRef={scrollRootRef}
+          onComplete={onTurnComplete}
         >
           <article className="flex items-start gap-3 sm:gap-3.5">
             <AssistantSparkleMarker />

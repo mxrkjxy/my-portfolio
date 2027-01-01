@@ -6,6 +6,7 @@ const revealedTurns = new Set<string>();
 
 const PROMPT_TRIGGER_DELAY_MS = 180;
 const RESPONSE_REVEAL_DELAY_MS = 260;
+const RESPONSE_SETTLE_MS = 380;
 const NO_SCROLL_DELAY_MS = 520;
 const MIN_SCROLL_OFFSET_PX = 96;
 
@@ -40,6 +41,7 @@ interface DeferredChatTurnProps {
   prompt: string;
   id?: string;
   scrollRootRef?: RefObject<HTMLElement | null>;
+  onComplete?: () => void;
   children: ReactNode;
 }
 
@@ -48,11 +50,14 @@ export function DeferredChatTurn({
   prompt,
   id,
   scrollRootRef,
+  onComplete,
   children,
 }: DeferredChatTurnProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
   const autoTimerRef = useRef<number | null>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   const shouldRevealImmediately = () => {
     if (revealedTurns.has(turnKey)) return true;
@@ -77,6 +82,7 @@ export function DeferredChatTurn({
       revealedTurns.add(turnKey);
       setAnimateEnter(false);
       setPhase('revealed');
+      onCompleteRef.current?.();
       return;
     }
 
@@ -116,7 +122,10 @@ export function DeferredChatTurn({
         timerRef.current = window.setTimeout(() => {
           revealedTurns.add(turnKey);
           setPhase('revealed');
-          timerRef.current = null;
+          timerRef.current = window.setTimeout(() => {
+            onCompleteRef.current?.();
+            timerRef.current = null;
+          }, RESPONSE_SETTLE_MS);
         }, RESPONSE_REVEAL_DELAY_MS);
       }, PROMPT_TRIGGER_DELAY_MS);
     };
