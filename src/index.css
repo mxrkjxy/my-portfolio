@@ -472,6 +472,10 @@ body,
   animation: none;
 }
 
+.page-enter > section#new > div.sticky > * {
+  animation: none;
+}
+
 @keyframes app-tooltip-enter-right {
   from {
     opacity: 0;

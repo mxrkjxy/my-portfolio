@@ -158,10 +158,11 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
     <section
       id="new"
       aria-label="Welcome"
-      className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-6 sm:py-10"
+      className="flex-1 flex flex-col items-center"
     >
-      <div className="w-full max-w-[560px] flex flex-col gap-6 sm:gap-7">
-        {/* Centered Sparkle & Gradient Greeting */}
+      <div className="w-full flex-1 flex flex-col items-center justify-center px-5 sm:px-8 pt-3 sm:pt-4 pb-5 sm:pb-6">
+        <div className="w-full max-w-[560px] flex flex-col gap-5 sm:gap-6">
+          {/* Centered Sparkle & Gradient Greeting */}
         <div className="flex flex-col items-center text-center gap-2">
           <KiroSparkleIcon className="w-7 h-7 sm:w-8 sm:h-8 text-accent-text mb-0.5" />
           <h1 className="font-display text-[38px] leading-[1.08] sm:text-[48px] font-semibold tracking-tight bg-gradient-to-r from-[#5b21b6] via-[#7c3aed] to-[#9333ea] dark:from-[#b49dff] dark:via-[#c4a1ff] dark:to-[#93a8ff] bg-clip-text text-transparent">
@@ -283,15 +284,25 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
             </ul>
           )}
         </div>
+        </div>
+      </div>
 
-        {/* Composer-style editable prompt box — only Send button or Enter submits */}
+      {/* Sticky bottom composer dock with out-of-flow top fade */}
+      <div className="sticky bottom-0 z-10 mt-auto w-full flex flex-col items-center shrink-0 bg-surface">
         <div
-          className={`mt-1 sm:mt-2 rounded-[14px] bg-surface-container-low dark:bg-[#1e1b24] border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col gap-3 transition-[border-color,box-shadow] duration-state-change ease-state-change focus-within:border-accent/65 dark:focus-within:border-[#9b74f7]/65 focus-within:ring-2 focus-within:ring-accent/15 ${
-            isSendReady
-              ? 'border-accent/45 dark:border-[#9b74f7]/45'
-              : 'border-outline-variant dark:border-white/[0.12]'
-          }`}
-        >
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-gradient-to-t from-surface to-transparent"
+        />
+        <div className="w-full px-5 sm:px-8 pb-3 sm:pb-5 pt-2 flex flex-col items-center">
+          <div className="w-full max-w-[560px] flex flex-col gap-2.5 sm:gap-3">
+            {/* Composer-style editable prompt box — only Send button or Enter submits */}
+            <div
+              className={`rounded-[14px] bg-surface-container-low dark:bg-[#1e1b24] border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col gap-3 transition-[border-color,box-shadow] duration-state-change ease-state-change focus-within:border-accent/65 dark:focus-within:border-[#9b74f7]/65 focus-within:ring-2 focus-within:ring-accent/15 ${
+                isSendReady
+                  ? 'border-accent/45 dark:border-[#9b74f7]/45'
+                  : 'border-outline-variant dark:border-white/[0.12]'
+              }`}
+            >
           <form onSubmit={handleSubmit} className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-3">
               <div className="relative min-w-0 flex-1 min-h-[28px] flex items-center">
@@ -411,11 +422,13 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
               <span className="whitespace-nowrap">{NEW_PAGE_CONTENT.locationShort}</span>
             </div>
           </div>
-        </div>
+            </div>
 
-        <p className="-mt-2 sm:-mt-3 text-center font-body text-[12px] leading-[18px] text-on-surface-muted text-pretty">
-          {KEEP_EXPLORING_CONTENT.disclaimer}
-        </p>
+            <p className="text-center font-body text-[12px] leading-[18px] text-on-surface-muted text-pretty">
+              {KEEP_EXPLORING_CONTENT.disclaimer}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
