@@ -352,30 +352,38 @@ export default function App() {
           onShowDesktopSidebar={handleShowDesktopSidebar}
         />
 
-        <main
-          ref={mainRef}
-          id="main-content"
-          tabIndex={-1}
-          className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col focus:outline-none ${PAGE_BG_CLASS[activePage]}`}
-        >
-          <PageRevisitContext.Provider value={isRevisit}>
-            <div
-              key={activePage}
-              className={isRevisit ? 'flex-1 flex flex-col' : 'page-enter flex-1 flex flex-col'}
-            >
-              {renderPage()}
-              {activePage !== 'new' && (
-                <NextSectionLink
-                  currentPage={activePage}
-                  onNavClick={navigateTo}
-                  scrollRootRef={mainRef}
-                  enabled={isPreviousTurnReady}
-                  showDisclaimer={!PAGES_WITH_PROMPT_BOX.has(activePage)}
-                />
-              )}
-            </div>
-          </PageRevisitContext.Provider>
-        </main>
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          <main
+            ref={mainRef}
+            id="main-content"
+            tabIndex={-1}
+            className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col focus:outline-none ${PAGE_BG_CLASS[activePage]}`}
+          >
+            <PageRevisitContext.Provider value={isRevisit}>
+              <div
+                key={activePage}
+                className={isRevisit ? 'flex-1 flex flex-col' : 'page-enter flex-1 flex flex-col'}
+              >
+                {renderPage()}
+                {activePage !== 'new' && (
+                  <NextSectionLink
+                    currentPage={activePage}
+                    onNavClick={navigateTo}
+                    scrollRootRef={mainRef}
+                    enabled={isPreviousTurnReady}
+                    showDisclaimer={!PAGES_WITH_PROMPT_BOX.has(activePage)}
+                  />
+                )}
+              </div>
+            </PageRevisitContext.Provider>
+          </main>
+
+          <BackToTop
+            visible={showBackToTop}
+            onClick={handleBackToTop}
+            raised={activePage === 'new' || PAGES_WITH_PROMPT_BOX.has(activePage)}
+          />
+        </div>
 
         {(activePage === 'new' || PAGES_WITH_PROMPT_BOX.has(activePage)) && (
           <PromptComposerDock
@@ -387,12 +395,6 @@ export default function App() {
           />
         )}
       </div>
-
-      <BackToTop
-        visible={showBackToTop}
-        onClick={handleBackToTop}
-        raised={PAGES_WITH_PROMPT_BOX.has(activePage)}
-      />
     </div>
   );
 }
