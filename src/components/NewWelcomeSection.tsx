@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import {
+  CONTACT_INFO,
   NEW_PAGE_CONTENT,
   SITE_META,
   type NavSectionKey,
@@ -32,51 +33,58 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
     >
       <div className="w-full flex-1 flex flex-col items-center px-5 sm:px-8 pt-3 sm:pt-4 pb-5 sm:pb-6">
         <div className="w-full max-w-[720px] my-auto flex flex-col gap-5 sm:gap-6">
-          {/* Centered Sparkle, Gradient Greeting, Location & Primary Actions */}
-          <div className="flex flex-col items-center text-center gap-2">
-            <KiroSparkleIcon className="w-7 h-7 sm:w-8 sm:h-8 text-accent-text mb-0.5" />
+          {/* Centered Sparkle, Gradient Greeting, Stacked Role & Location, and WCAG-accessible Actions */}
+          <div className="flex flex-col items-center text-center">
+            <KiroSparkleIcon className="w-7 h-7 sm:w-8 sm:h-8 text-accent-text mb-1.5" />
             <h1 className="font-display text-[38px] leading-[1.08] sm:text-[48px] font-semibold tracking-tight bg-gradient-to-r from-[#5b21b6] via-[#7c3aed] to-[#9333ea] dark:from-[#b49dff] dark:via-[#c4a1ff] dark:to-[#93a8ff] bg-clip-text text-transparent">
               {NEW_PAGE_CONTENT.heading}
             </h1>
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-body text-body-md sm:text-title-md text-on-surface-muted font-normal">
-              <span>{NEW_PAGE_CONTENT.subtitle}</span>
-              <span aria-hidden="true" className="hidden sm:inline text-outline">
-                ·
-              </span>
+            <p className="mt-2 font-body text-body-md sm:text-title-md text-on-surface-muted font-normal">
+              {NEW_PAGE_CONTENT.subtitle}
+            </p>
+            <p
+              className="mt-1.5 inline-flex items-center justify-center gap-1.5 font-body text-[13.5px] sm:text-[14px] leading-5 text-on-surface-muted"
+              title={NEW_PAGE_CONTENT.locationNote}
+            >
               <span
-                className="inline-flex items-center gap-1 text-[13.5px] sm:text-[14px]"
-                title={NEW_PAGE_CONTENT.locationNote}
+                className="material-symbols-outlined text-[15px] leading-none text-accent-text shrink-0"
+                aria-hidden="true"
               >
-                <span
-                  className="material-symbols-outlined text-[15px] leading-none text-accent-text shrink-0"
-                  aria-hidden="true"
-                >
-                  location_on
-                </span>
-                <span className="whitespace-nowrap">{NEW_PAGE_CONTENT.locationShort}</span>
+                location_on
               </span>
-            </div>
+              <span className="inline-flex items-center">
+                <span>{CONTACT_INFO.location}</span>
+                <span
+                  aria-hidden="true"
+                  className="mx-1.5 w-[3px] h-[3px] rounded-full bg-on-surface-muted/80 shrink-0"
+                />
+                <span>{SITE_META.workSetup}</span>
+              </span>
+            </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
               <a
                 href={NEW_PAGE_CONTENT.primaryCtaHref}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavClick('contact');
                 }}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-[10px] bg-accent text-on-accent font-body text-body-sm font-medium [-webkit-tap-highlight-color:transparent] transition-[background-color,color,transform] duration-state-change ease-state-change motion-reduce:transition-none hover:bg-accent-hover hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-[10px] bg-accent text-on-accent font-body text-[14px] leading-5 font-medium [-webkit-tap-highlight-color:transparent] transition-[background-color,color,transform] duration-state-change ease-state-change motion-reduce:transition-none hover:bg-accent-hover hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface whitespace-nowrap shrink-0"
               >
                 {NEW_PAGE_CONTENT.primaryCtaLabel}
               </a>
               <a
                 href={SITE_META.resumeUrl}
                 download={SITE_META.resumeFilename}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-surface-container-low dark:bg-[#141118] border border-outline dark:border-white/[0.16] text-primary font-body text-body-sm font-medium [-webkit-tap-highlight-color:transparent] transition-[background-color,border-color,color,transform] duration-state-change ease-state-change motion-reduce:transition-none hover:bg-surface-container dark:hover:bg-white/[0.07] dark:hover:border-white/[0.26] active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[10px] bg-surface-container-low dark:bg-[#141118] border border-[#8b8299] dark:border-[#786f87] text-primary font-body text-[14px] leading-5 font-medium [-webkit-tap-highlight-color:transparent] transition-[background-color,border-color,color,transform] duration-state-change ease-state-change motion-reduce:transition-none hover:bg-surface-container dark:hover:bg-white/[0.08] hover:border-accent-hover dark:hover:border-accent-text active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface whitespace-nowrap shrink-0"
               >
-                <span className="material-symbols-outlined text-[15px] leading-none" aria-hidden="true">
+                <span className="material-symbols-outlined text-[16px] leading-none" aria-hidden="true">
                   download
                 </span>
-                <span>{NEW_PAGE_CONTENT.secondaryCtaLabel}</span>
+                <span>
+                  {NEW_PAGE_CONTENT.secondaryCtaLabel}
+                  <span className="sr-only"> (PDF)</span>
+                </span>
               </a>
             </div>
           </div>

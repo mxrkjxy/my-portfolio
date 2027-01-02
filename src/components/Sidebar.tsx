@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type ChangeEvent,
+  type CSSProperties,
   type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
@@ -196,6 +197,107 @@ function revealClass(collapsed: boolean, extra = ''): string {
       ? 'opacity-0 -translate-x-1.5 pointer-events-none'
       : 'opacity-100 translate-x-0'
   } ${extra}`;
+}
+
+function SidebarRoleLine({ collapsed }: { collapsed: boolean }) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [marquee, setMarquee] = useState<{ active: boolean; duration: number }>({
+    active: false,
+    duration: 11,
+  });
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const measure = measureRef.current;
+    if (!viewport || !measure) return;
+
+    const update = () => {
+      const containerWidth = viewport.clientWidth;
+      const contentWidth = measure.getBoundingClientRect().width;
+      const active = containerWidth > 0 && contentWidth > containerWidth + 1;
+      const duration = Math.max(8, Math.round(((contentWidth + 28) / 26) * 10) / 10);
+      setMarquee((prev) =>
+        prev.active === active && Math.abs(prev.duration - duration) < 0.2
+          ? prev
+          : { active, duration }
+      );
+    };
+
+    update();
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(update).catch(() => {});
+    }
+
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(viewport);
+    observer?.observe(measure);
+    window.addEventListener('resize', update);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [collapsed]);
+
+  const roleMarkup = (
+    <>
+      <span>{SITE_META.roleTitle}</span>
+      <span
+        aria-hidden="true"
+        className="mx-1.5 w-[3px] h-[3px] rounded-full bg-on-surface-muted/80 shrink-0"
+      />
+      <span>{SITE_META.workSetup}</span>
+    </>
+  );
+
+  const shouldScroll = marquee.active && !collapsed;
+
+  return (
+    <div
+      ref={viewportRef}
+      className={`relative w-full overflow-hidden font-body text-[11.5px] leading-[1.35] tracking-normal text-on-surface-muted ${
+        shouldScroll ? 'sidebar-role-marquee-viewport' : ''
+      }`}
+    >
+      {/* Hidden intrinsic measurement probe so overflow state stays accurate while scrolling */}
+      <span
+        ref={measureRef}
+        aria-hidden="true"
+        className="pointer-events-none invisible fixed -top-[9999px] left-0 inline-flex items-center whitespace-nowrap font-body text-[11.5px] leading-[1.35] tracking-normal"
+      >
+        {roleMarkup}
+      </span>
+
+      {shouldScroll ? (
+        <div
+          style={{ '--marquee-duration': `${marquee.duration}s` } as CSSProperties}
+          className="sidebar-role-marquee-track"
+        >
+          <span className="inline-flex items-center whitespace-nowrap">
+            {roleMarkup}
+            <span
+              aria-hidden="true"
+              className="mx-1.5 w-[3px] h-[3px] rounded-full bg-on-surface-muted/80 shrink-0"
+            />
+          </span>
+          <span
+            aria-hidden="true"
+            className="sidebar-role-marquee-dup inline-flex items-center whitespace-nowrap"
+          >
+            {roleMarkup}
+            <span
+              aria-hidden="true"
+              className="mx-1.5 w-[3px] h-[3px] rounded-full bg-on-surface-muted/80 shrink-0"
+            />
+          </span>
+        </div>
+      ) : (
+        <span className="inline-flex items-center whitespace-nowrap">{roleMarkup}</span>
+      )}
+    </div>
+  );
 }
 
 export function Sidebar({
@@ -1000,7 +1102,7 @@ export function Sidebar({
 
         {/* Pinned Bottom Profile Row — theme toggle sits beside name when expanded, badge on avatar when collapsed */}
         <div className={`shrink-0 border-t border-outline-variant/60 py-3 ${ROW_PADDING}`}>
-          <div className="flex items-center h-10">
+          <div className="flex items-center min-h-10">
             <div className={ICON_SLOT_SUB}>
               <button
                 type="button"
@@ -1043,13 +1145,11 @@ export function Sidebar({
                 effectiveCollapsed
               )}`}
             >
-              <div className="min-w-0 flex flex-col leading-tight">
+              <div className="flex-1 min-w-0 flex flex-col leading-tight gap-0.5">
                 <span className="font-body text-body-sm font-semibold text-primary truncate">
                   {SITE_META.fullName}
                 </span>
-                <span className="font-body text-label-sm tracking-normal text-on-surface-muted truncate">
-                  {SITE_META.roleTitle}
-                </span>
+                <SidebarRoleLine collapsed={effectiveCollapsed} />
               </div>
 
               <div className="shrink-0 flex items-center py-1 pr-1">

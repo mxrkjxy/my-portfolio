@@ -94,6 +94,7 @@ export const SITE_META = {
   firstName: 'Mark',
   fullName: 'Mark Jay Cada',
   roleTitle: 'Software Engineer',
+  workSetup: 'Remote & Hybrid',
   resumeUrl: `${import.meta.env.BASE_URL}Mark-Jay-Cada-Resume.pdf`,
   resumeFilename: 'Mark-Jay-Cada-Resume.pdf',
 };
