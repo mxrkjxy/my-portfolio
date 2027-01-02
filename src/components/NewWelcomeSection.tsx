@@ -5,7 +5,6 @@ import {
   type NavSectionKey,
 } from '../data/portfolioData';
 import { KiroSparkleIcon } from './KiroSparkleIcon';
-import { PromptComposerDock } from './PromptComposerDock';
 
 interface NewWelcomeSectionProps {
   onNavClick: (section: NavSectionKey, subAnchor?: string | null) => void;
@@ -31,8 +30,8 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
       aria-label="Welcome"
       className="flex-1 flex flex-col items-center"
     >
-      <div className="w-full flex-1 flex flex-col items-center justify-center px-5 sm:px-8 pt-3 sm:pt-4 pb-5 sm:pb-6">
-        <div className="w-full max-w-[720px] flex flex-col gap-5 sm:gap-6">
+      <div className="w-full flex-1 flex flex-col items-center px-5 sm:px-8 pt-3 sm:pt-4 pb-5 sm:pb-6">
+        <div className="w-full max-w-[720px] my-auto flex flex-col gap-5 sm:gap-6">
           {/* Centered Sparkle, Gradient Greeting, Location & Primary Actions */}
           <div className="flex flex-col items-center text-center gap-2">
             <KiroSparkleIcon className="w-7 h-7 sm:w-8 sm:h-8 text-accent-text mb-0.5" />
@@ -207,14 +206,6 @@ export function NewWelcomeSection({ onNavClick }: NewWelcomeSectionProps) {
           </div>
         </div>
       </div>
-
-      {/* Sticky bottom composer dock with cycling prompts */}
-      <PromptComposerDock
-        mode="cycling"
-        activePage="new"
-        onNavClick={onNavClick}
-        variant="new"
-      />
     </section>
   );
 }

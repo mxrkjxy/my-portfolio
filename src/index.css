@@ -77,12 +77,21 @@ body,
   width: 100%;
   margin: 0;
   overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--vv-offset-top, 0px);
+  height: var(--vv-height, 100%);
+  width: 100%;
 }
 
 @media (max-height: 415px) {
-  html,
-  body,
-  #root {
+  html:not([data-keyboard-open='true']),
+  html:not([data-keyboard-open='true']) body,
+  html:not([data-keyboard-open='true']) #root {
     max-height: none;
     overflow-y: auto;
   }

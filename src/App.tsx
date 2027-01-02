@@ -20,6 +20,7 @@ import { ToolsSection } from './components/ToolsSection';
 import { WhatIDoSection } from './components/WhatIDoSection';
 import { NAV_ITEMS, SITE_META, type NavSectionKey } from './data/portfolioData';
 import { setBrowserThemeColor, useTheme, type ThemeMode } from './hooks/useTheme';
+import { useVisualViewport } from './hooks/useVisualViewport';
 
 const VALID_PAGES = new Set<NavSectionKey>([
   'new',
@@ -106,6 +107,7 @@ function resolveHash(): { page: NavSectionKey; subAnchor: string | null } {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  useVisualViewport();
   const braces = useAnimatedBraces();
 
   const [activePage, setActivePage] = useState<NavSectionKey>(() => resolveHash().page);
@@ -317,7 +319,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-full min-h-[416px] w-full flex flex-row overflow-hidden bg-surface text-on-surface font-body">
+    <div className="app-shell flex flex-row overflow-hidden bg-surface text-on-surface font-body">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-[10px] focus:bg-accent focus:text-on-accent focus:font-body focus:text-label-lg focus:outline-none focus:ring-2 focus:ring-primary"
@@ -371,17 +373,19 @@ export default function App() {
                   showDisclaimer={!PAGES_WITH_PROMPT_BOX.has(activePage)}
                 />
               )}
-              {PAGES_WITH_PROMPT_BOX.has(activePage) && (
-                <PromptComposerDock
-                  mode="static"
-                  activePage={activePage}
-                  onNavClick={navigateTo}
-                  variant="page"
-                />
-              )}
             </div>
           </PageRevisitContext.Provider>
         </main>
+
+        {(activePage === 'new' || PAGES_WITH_PROMPT_BOX.has(activePage)) && (
+          <PromptComposerDock
+            key={activePage}
+            mode={activePage === 'new' ? 'cycling' : 'static'}
+            activePage={activePage}
+            onNavClick={navigateTo}
+            variant={activePage === 'new' ? 'new' : 'page'}
+          />
+        )}
       </div>
 
       <BackToTop

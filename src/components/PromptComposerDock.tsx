@@ -220,7 +220,7 @@ export function PromptComposerDock({
 
   return (
     <div
-      className={`prompt-composer-dock sticky bottom-0 z-10 mt-auto w-full flex flex-col items-center shrink-0 ${dockBgClass}`}
+      className={`prompt-composer-dock relative z-20 w-full flex flex-col items-center shrink-0 ${dockBgClass}`}
     >
       <div
         aria-hidden="true"
