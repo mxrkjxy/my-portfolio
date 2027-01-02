@@ -15,6 +15,16 @@ export const PageRevisitContext = createContext(false);
 // Tracks which deferred chat turns have already revealed during this visit
 const revealedTurns = new Set<string>();
 
+/** Clears cached revealed turns for a given section so its loading animation replays on fresh prompt navigation. */
+export function clearRevealedTurnsForPage(page: string): void {
+  const prefix = `${page}-`;
+  for (const key of revealedTurns) {
+    if (key.startsWith(prefix)) {
+      revealedTurns.delete(key);
+    }
+  }
+}
+
 const PROMPT_TRIGGER_DELAY_MS = 180;
 const RESPONSE_REVEAL_DELAY_MS = 260;
 const RESPONSE_SETTLE_MS = 380;

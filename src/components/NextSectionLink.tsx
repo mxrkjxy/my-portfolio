@@ -6,6 +6,11 @@ import { KiroSparkleIcon } from './KiroSparkleIcon';
 // Tracks which pages have already completed their first-load reveal during this visit
 const revealedPages = new Set<NavSectionKey>();
 
+/** Clears cached Keep exploring reveal state for a section so its loading animation replays on fresh prompt navigation. */
+export function clearRevealedPage(page: NavSectionKey): void {
+  revealedPages.delete(page);
+}
+
 const LOADING_DURATION_MS = 1050;
 
 interface NextSectionLinkProps {

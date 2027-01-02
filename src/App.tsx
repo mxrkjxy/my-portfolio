@@ -8,9 +8,9 @@ import { useAnimatedBraces } from './components/AnimatedLogo';
 import { BackToTop } from './components/BackToTop';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
-import { PageRevisitContext } from './components/KiroChatPrimitives';
+import { clearRevealedTurnsForPage, PageRevisitContext } from './components/KiroChatPrimitives';
 import { NewWelcomeSection } from './components/NewWelcomeSection';
-import { NextSectionLink } from './components/NextSectionLink';
+import { clearRevealedPage, NextSectionLink } from './components/NextSectionLink';
 import { PageHeader } from './components/PageHeader';
 import { ProfileSection } from './components/ProfileSection';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -116,10 +116,11 @@ export default function App() {
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [expandSidebarSignal, setExpandSidebarSignal] = useState(0);
   const [readyPages, setReadyPages] = useState<Set<NavSectionKey>>(() => new Set());
+  const [forceAnimate, setForceAnimate] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const visitedPagesRef = useRef<Set<NavSectionKey>>(new Set());
   const prevPageRef = useRef<NavSectionKey>(activePage);
-  const isRevisit = visitedPagesRef.current.has(activePage);
+  const isRevisit = !forceAnimate && visitedPagesRef.current.has(activePage);
 
   useEffect(() => {
     const prev = prevPageRef.current;
@@ -160,9 +161,26 @@ export default function App() {
         : `${label} — ${SITE_META.fullName}`;
   }, [activePage]);
 
-  const navigateTo = useCallback((section: NavSectionKey, subAnchor?: string | null) => {
-    setActivePage(section);
-    setMobileMenuOpen(false);
+  const navigateTo = useCallback(
+    (
+      section: NavSectionKey,
+      subAnchor?: string | null,
+      options?: { forceAnimate?: boolean }
+    ) => {
+      const shouldForceAnimate = Boolean(options?.forceAnimate);
+      if (shouldForceAnimate) {
+        clearRevealedTurnsForPage(section);
+        clearRevealedPage(section);
+        setReadyPages((prev) => {
+          if (!prev.has(section)) return prev;
+          const next = new Set(prev);
+          next.delete(section);
+          return next;
+        });
+      }
+      setForceAnimate(shouldForceAnimate);
+      setActivePage(section);
+      setMobileMenuOpen(false);
 
     if (typeof window !== 'undefined') {
       if (section === 'new' && !subAnchor) {
@@ -207,6 +225,7 @@ export default function App() {
 
     const onHashChange = () => {
       const resolved = resolveHash();
+      setForceAnimate(false);
       setActivePage(resolved.page);
       if (window.location.hash === '#new' || window.location.hash === '#home') {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -269,6 +288,13 @@ export default function App() {
     setSidebarHidden(false);
     setExpandSidebarSignal((prev) => prev + 1);
   }, []);
+
+  const navigateWithLoading = useCallback(
+    (section: NavSectionKey, subAnchor?: string | null) => {
+      navigateTo(section, subAnchor, { forceAnimate: true });
+    },
+    [navigateTo]
+  );
 
   const handleBackToTop = useCallback(() => {
     const reduceMotion =
@@ -368,7 +394,7 @@ export default function App() {
                 {activePage !== 'new' && (
                   <NextSectionLink
                     currentPage={activePage}
-                    onNavClick={navigateTo}
+                    onNavClick={navigateWithLoading}
                     scrollRootRef={mainRef}
                     enabled={isPreviousTurnReady}
                     showDisclaimer={!PAGES_WITH_PROMPT_BOX.has(activePage)}
@@ -390,7 +416,7 @@ export default function App() {
             key={activePage}
             mode={activePage === 'new' ? 'cycling' : 'static'}
             activePage={activePage}
-            onNavClick={navigateTo}
+            onNavClick={navigateWithLoading}
             variant={activePage === 'new' ? 'new' : 'page'}
           />
         )}
