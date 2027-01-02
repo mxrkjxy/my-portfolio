@@ -25,7 +25,7 @@ export function ContactSection() {
       id="contact"
       className="scroll-mt-0 pt-section-sm pb-8 lg:pt-section-lg lg:pb-10 bg-surface text-on-surface"
     >
-      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-center">
+      <div className="w-full max-w-[784px] mx-auto px-5 sm:px-8 grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-center">
         <div className="xl:col-span-6 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
             <span className="font-mono text-mono-sm uppercase text-accent-text">

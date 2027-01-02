@@ -1,5 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { KiroSparkleIcon } from './KiroSparkleIcon';
+
+/** True when the current page is being revisited during this session (skip entrance/loading animations). */
+export const PageRevisitContext = createContext(false);
 
 // Tracks which deferred chat turns have already revealed during this visit
 const revealedTurns = new Set<string>();
@@ -53,6 +64,7 @@ export function DeferredChatTurn({
   onComplete,
   children,
 }: DeferredChatTurnProps) {
+  const isRevisit = useContext(PageRevisitContext);
   const containerRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
   const autoTimerRef = useRef<number | null>(null);
@@ -60,7 +72,7 @@ export function DeferredChatTurn({
   onCompleteRef.current = onComplete;
 
   const shouldRevealImmediately = () => {
-    if (revealedTurns.has(turnKey)) return true;
+    if (isRevisit || revealedTurns.has(turnKey)) return true;
     if (typeof window === 'undefined') return false;
     if (id && window.location.hash === `#${id}`) return true;
     if (

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useContext, useEffect, useRef, useState, type RefObject } from 'react';
 import { KEEP_EXPLORING_CONTENT, NAV_ITEMS, type NavSectionKey } from '../data/portfolioData';
+import { PageRevisitContext } from './KiroChatPrimitives';
 import { KiroSparkleIcon } from './KiroSparkleIcon';
 
 // Tracks which pages have already completed their first-load reveal during this visit
@@ -12,6 +13,7 @@ interface NextSectionLinkProps {
   onNavClick: (section: NavSectionKey) => void;
   scrollRootRef?: RefObject<HTMLElement | null>;
   enabled?: boolean;
+  showDisclaimer?: boolean;
 }
 
 type RevealPhase = 'idle' | 'loading' | 'revealed';
@@ -21,6 +23,7 @@ export function NextSectionLink({
   onNavClick,
   scrollRootRef,
   enabled = true,
+  showDisclaimer = true,
 }: NextSectionLinkProps) {
   const otherPages = NAV_ITEMS.filter(
     (item): item is typeof item & { id: Exclude<NavSectionKey, 'new'> } =>
@@ -29,14 +32,15 @@ export function NextSectionLink({
   const containerRef = useRef<HTMLElement>(null);
   const timerRef = useRef<number | null>(null);
 
+  const isRevisit = useContext(PageRevisitContext);
   const [animateReveal, setAnimateReveal] = useState(false);
   const [phase, setPhase] = useState<RevealPhase>(() =>
-    revealedPages.has(currentPage) ? 'revealed' : 'idle'
+    isRevisit || revealedPages.has(currentPage) ? 'revealed' : 'idle'
   );
 
   useEffect(() => {
-    const alreadyRevealed = revealedPages.has(currentPage);
-    if (alreadyRevealed) {
+    if (isRevisit || revealedPages.has(currentPage)) {
+      revealedPages.add(currentPage);
       setAnimateReveal(false);
       setPhase('revealed');
       return;
@@ -146,7 +150,9 @@ export function NextSectionLink({
     <nav
       ref={containerRef}
       aria-label={KEEP_EXPLORING_CONTENT.ariaLabel}
-      className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 pb-5 sm:pb-6 mt-auto shrink-0"
+      className={`w-full max-w-[784px] mx-auto px-5 sm:px-8 shrink-0 ${
+        showDisclaimer ? 'pb-5 sm:pb-6' : 'pb-6 sm:pb-8'
+      }`}
     >
       <div
         className={`pt-4 flex flex-col items-start gap-2.5 min-h-[208px] ${
@@ -214,14 +220,16 @@ export function NextSectionLink({
           ))}
       </div>
 
-      <p
-        aria-hidden={!showSection}
-        className={`mt-3 pt-4 text-center font-body text-[12px] leading-[18px] text-on-surface-muted text-pretty ${
-          showSection ? '' : 'invisible'
-        }`}
-      >
-        {KEEP_EXPLORING_CONTENT.disclaimer}
-      </p>
+      {showDisclaimer && (
+        <p
+          aria-hidden={!showSection}
+          className={`mt-3 pt-4 text-center font-body text-[12px] leading-[18px] text-on-surface-muted text-pretty ${
+            showSection ? '' : 'invisible'
+          }`}
+        >
+          {KEEP_EXPLORING_CONTENT.disclaimer}
+        </p>
+      )}
     </nav>
   );
 }

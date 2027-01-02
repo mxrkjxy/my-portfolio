@@ -124,7 +124,7 @@ export function ExperienceSection({ scrollRootRef, onTurnComplete }: ExperienceS
       id="experience"
       className="scroll-mt-0 pt-section-sm pb-8 lg:pt-12 lg:pb-10 bg-surface-container-low"
     >
-      <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col gap-6 sm:gap-8">
+      <div className="w-full max-w-[784px] mx-auto px-5 sm:px-8 flex flex-col gap-6 sm:gap-8">
         {/* Turn 1: User prompt asking about Mark's work experience */}
         <UserPromptBubble text={EXPERIENCE_CONTENT.prompts.work} />
 

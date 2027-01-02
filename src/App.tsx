@@ -8,11 +8,13 @@ import { useAnimatedBraces } from './components/AnimatedLogo';
 import { BackToTop } from './components/BackToTop';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { PageRevisitContext } from './components/KiroChatPrimitives';
 import { NewWelcomeSection } from './components/NewWelcomeSection';
 import { NextSectionLink } from './components/NextSectionLink';
 import { PageHeader } from './components/PageHeader';
 import { ProfileSection } from './components/ProfileSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { PromptComposerDock } from './components/PromptComposerDock';
 import { Sidebar } from './components/Sidebar';
 import { ToolsSection } from './components/ToolsSection';
 import { WhatIDoSection } from './components/WhatIDoSection';
@@ -39,6 +41,14 @@ const PAGES_WITH_DEFERRED_TURN = new Set<NavSectionKey>([
   'experience',
   'services',
   'tools',
+]);
+
+const PAGES_WITH_PROMPT_BOX = new Set<NavSectionKey>([
+  'profile',
+  'experience',
+  'services',
+  'tools',
+  'projects',
 ]);
 
 const PAGE_BG_CLASS: Record<NavSectionKey, string> = {
@@ -105,6 +115,17 @@ export default function App() {
   const [expandSidebarSignal, setExpandSidebarSignal] = useState(0);
   const [readyPages, setReadyPages] = useState<Set<NavSectionKey>>(() => new Set());
   const mainRef = useRef<HTMLElement>(null);
+  const visitedPagesRef = useRef<Set<NavSectionKey>>(new Set());
+  const prevPageRef = useRef<NavSectionKey>(activePage);
+  const isRevisit = visitedPagesRef.current.has(activePage);
+
+  useEffect(() => {
+    const prev = prevPageRef.current;
+    if (prev !== activePage) {
+      visitedPagesRef.current.add(prev);
+      prevPageRef.current = activePage;
+    }
+  }, [activePage]);
 
   const markPageReady = useCallback((page: NavSectionKey) => {
     setReadyPages((prev) => {
@@ -116,7 +137,7 @@ export default function App() {
   }, []);
 
   const isPreviousTurnReady =
-    !PAGES_WITH_DEFERRED_TURN.has(activePage) || readyPages.has(activePage);
+    isRevisit || !PAGES_WITH_DEFERRED_TURN.has(activePage) || readyPages.has(activePage);
 
   useEffect(() => {
     const color = mobileMenuOpen
@@ -335,21 +356,39 @@ export default function App() {
           tabIndex={-1}
           className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col focus:outline-none ${PAGE_BG_CLASS[activePage]}`}
         >
-          <div key={activePage} className="page-enter flex-1 flex flex-col">
-            {renderPage()}
-            {activePage !== 'new' && (
-              <NextSectionLink
-                currentPage={activePage}
-                onNavClick={navigateTo}
-                scrollRootRef={mainRef}
-                enabled={isPreviousTurnReady}
-              />
-            )}
-          </div>
+          <PageRevisitContext.Provider value={isRevisit}>
+            <div
+              key={activePage}
+              className={isRevisit ? 'flex-1 flex flex-col' : 'page-enter flex-1 flex flex-col'}
+            >
+              {renderPage()}
+              {activePage !== 'new' && (
+                <NextSectionLink
+                  currentPage={activePage}
+                  onNavClick={navigateTo}
+                  scrollRootRef={mainRef}
+                  enabled={isPreviousTurnReady}
+                  showDisclaimer={!PAGES_WITH_PROMPT_BOX.has(activePage)}
+                />
+              )}
+              {PAGES_WITH_PROMPT_BOX.has(activePage) && (
+                <PromptComposerDock
+                  mode="static"
+                  activePage={activePage}
+                  onNavClick={navigateTo}
+                  variant="page"
+                />
+              )}
+            </div>
+          </PageRevisitContext.Provider>
         </main>
       </div>
 
-      <BackToTop visible={showBackToTop} onClick={handleBackToTop} />
+      <BackToTop
+        visible={showBackToTop}
+        onClick={handleBackToTop}
+        raised={PAGES_WITH_PROMPT_BOX.has(activePage)}
+      />
     </div>
   );
 }

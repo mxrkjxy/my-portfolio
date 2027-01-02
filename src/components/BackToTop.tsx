@@ -4,9 +4,10 @@ import { useTooltip } from './Tooltip';
 interface BackToTopProps {
   visible: boolean;
   onClick: () => void;
+  raised?: boolean;
 }
 
-export function BackToTop({ visible, onClick }: BackToTopProps) {
+export function BackToTop({ visible, onClick, raised = false }: BackToTopProps) {
   const tooltip = useTooltip({
     placement: 'left',
     label: BACK_TO_TOP_CONTENT.label,
@@ -26,7 +27,9 @@ export function BackToTop({ visible, onClick }: BackToTopProps) {
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
         {...tooltip.getTriggerProps()}
-        className={`fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-primary border border-outline-variant shadow-sm transition-[opacity,transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+        className={`fixed ${
+          raised ? 'bottom-[120px] xl:bottom-6' : 'bottom-6'
+        } right-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-primary border border-outline-variant shadow-sm transition-[opacity,transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
           visible
             ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
             : 'opacity-0 translate-y-3 scale-95 pointer-events-none'

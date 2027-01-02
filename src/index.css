@@ -472,7 +472,7 @@ body,
   animation: none;
 }
 
-.page-enter > section#new > div.sticky > * {
+.page-enter .prompt-composer-dock > * {
   animation: none;
 }
 
